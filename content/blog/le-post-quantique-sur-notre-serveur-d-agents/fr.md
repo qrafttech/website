@@ -7,6 +7,14 @@ cover: "cover.jpg"
 excerpt: "Comment savoir si une connexion est déjà post-quantique, ce qui l'était déjà sur notre serveur d'agents de code, et ce qu'on a changé."
 ---
 
+**TL;DR**
+
+- Pour savoir si une connexion est post-quantique : `openssl s_client` (OpenSSL 3.5), `ssh -v`, ou `getEphemeralKeyInfo()` en Node.
+- Claude Code, `gh`, le SSH du serveur et nos sites l'étaient déjà.
+- Notre image en Debian 12 (OpenSSL 3.0) ne l'était pas : on l'a passée en Debian 13.
+- git passe en SSH (mergé, pas encore activé), et Tailscale 1.106 ajoute ML-KEM au tunnel.
+- L'API de GitHub, Slack, Qonto et l'API d'OVH restent classiques.
+
 Jeudi 3 décembre, [Matthew Prince](https://x.com/eastdakota), le CEO de Cloudflare, a posté ça :
 
 [![Matthew Prince : ne pas ignorer ni sous-estimer, il est urgent de passer les systèmes chiffrés aux standards post-quantiques, en citant la déclaration commune d'Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle et SpaceX](tweet-eastdakota.jpg)](https://x.com/eastdakota/status/2128329678633287903)
