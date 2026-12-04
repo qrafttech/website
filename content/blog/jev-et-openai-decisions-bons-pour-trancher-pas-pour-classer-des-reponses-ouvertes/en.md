@@ -1,7 +1,7 @@
 ---
 title: "Jev and OpenAI Decisions: good at deciding, not at classifying open answers"
 slug: jev-and-openai-decisions-good-at-deciding-not-at-classifying-open-answers
-date: 2026-11-19
+date: 2026-12-28
 cover: "cover-en.jpg"
 author: "Romain Dreidemy"
 ---
@@ -50,7 +50,7 @@ We wrote 120 answers about a banking app, with 8 well-separated categories and t
 | GPT, single choice | 97.5% | 12.3 s | $0.0012 |
 | Jev, single choice | 95.0% | 3.2 s | $0.0025 |
 
-Jev is four times faster, and with two tweaks it gets to 90%. Encouraging, except that the set is easy, and the expected answers were written by Claude, a model of the same family as GPT. So, a second test.
+Jev is four times faster, and with two tweaks it gets to 90%. Encouraging, except that the set is easy, and the expected answers were written by Claude: an LLM that reads answers the way GPT does, which favours GPT. So, a second test.
 
 ## Second test: a real production coding
 
@@ -157,7 +157,7 @@ end
 
 The base's `call` goes through the same wrapper as every other LLM call, so each detection shows up in Langfuse with its cost and its user (the wrapper is described in [our article on LLM observability](https://qraft.tech/en/blog/llm-observability-what-langfuse-sees-and-what-it-doesn-t)).
 
-The rules took longer than the model. A code review found two traps before merging: an old card could flip to PII on an unrelated save, in the middle of fieldwork, and a client going through our MCP server couldn't undo a detection. Now:
+The rules took longer than the model. An old card must not flip to PII on an unrelated save, in the middle of fieldwork, and a client going through our MCP server must be able to undo a detection. Hence:
 
 - the option is ticked above 0.8, with a "Detected automatically" label;
 - detection only runs when the question is created or its text changes;
@@ -172,8 +172,4 @@ In its first five days in production: 44 calls, no failure, about 250 tokens per
 
 A decision model is not a cheaper LLM. It's excellent at one well-posed yes/no question, and poor as soon as several linked options must be compared, which is exactly what coding open answers is.
 
-What's left:
-
-- Fix the thirty or so PII questions already in production, and plug the detection into the other survey generators.
-- Try Decisions on single-choice codings, where its main category is right 86% of the time.
-- Work on GPT itself: re-run a coding, and one answer in five changes codes 😅
+Single-choice codings, where its main category is right 86% of the time, still deserve a test with Decisions. And the number that surprised us most doesn't come from the decision models: re-run a GPT coding, and one answer in five changes codes 😅
