@@ -1,7 +1,7 @@
 ---
 title: "Je parle à mes agents de code avec un micro DJI"
 slug: je-parle-a-mes-agents-de-code-avec-un-micro-dji
-date: 2026-12-24
+date: 2026-12-14
 author: "Nicolas Rouanne"
 cover: "cover.jpg"
 social: "social.jpg"
