@@ -1,7 +1,7 @@
 ---
 title: "A meta-agent to run my coding agents"
 slug: a-meta-agent-to-run-my-coding-agents
-date: 2026-12-10
+date: 2026-12-07
 author: "Nicolas Rouanne"
 cover: "cover-en.jpg"
 excerpt: "With eight agent sessions open, my problem isn't starting them, it's finishing and moving on to the next. Poulpito, an Orca bot, is the only agent I talk to: it doesn't code, it hands each job to an agent in the right project, follows them all and tells me what comes first."

@@ -1,7 +1,7 @@
 ---
 title: "Un méta-agent pour piloter mes agents de code"
 slug: un-meta-agent-pour-piloter-mes-agents-de-code
-date: 2026-12-10
+date: 2026-12-07
 author: "Nicolas Rouanne"
 cover: "cover-fr.jpg"
 excerpt: "Avec huit sessions d'agents ouvertes, mon problème n'est pas de les lancer, c'est de finir et d'enchaîner. Poulpito, un bot Orca, est le seul agent à qui je parle : il ne code pas, il confie chaque tâche à un agent dans le bon projet, les suit tous et me dit par quoi commencer."
