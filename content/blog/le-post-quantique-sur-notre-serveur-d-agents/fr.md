@@ -1,13 +1,17 @@
 ---
-title: "Post-quantique : ce qu'on a vérifié et changé sur notre serveur d'agents"
-slug: post-quantique-ce-qu-on-a-verifie-et-change-sur-notre-serveur-d-agents
+title: "Le post-quantique sur notre serveur d'agents"
+slug: le-post-quantique-sur-notre-serveur-d-agents
 date: 2026-12-04
 author: "Nicolas Rouanne"
 cover: "cover.jpg"
 excerpt: "Après l'avis de la NSA du 1er décembre : comment savoir si une connexion est déjà post-quantique, ce qui l'était par défaut sur orca-host, et ce qu'on a changé (Debian 13, git en SSH, Tailscale)."
 ---
 
-Mardi 1er décembre, la NSA a publié [« Immediate Actions: Push Toward PQC »](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), un avis qui demande de passer « immédiatement » à la cryptographie post-quantique. Il ne lie que les systèmes de défense américains, mais son communiqué parle de découvertes récentes qui affaibliraient des systèmes en service, et pendant deux jours mon fil X n'a parlé que de ça. Chez Qraft, on a pris la semaine pour regarder ce que ça voulait dire chez nous, en commençant par [orca-host](https://github.com/qrafttech/orca-host), le serveur où tournent nos agents de code.
+Jeudi 3 décembre, [Matthew Prince](https://x.com/eastdakota), le CEO de Cloudflare, a posté ça :
+
+[![Matthew Prince : ne pas ignorer ni sous-estimer, il est urgent de passer les systèmes chiffrés aux standards post-quantiques, en citant la déclaration commune d'Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle et SpaceX](tweet-eastdakota.jpg)](https://x.com/eastdakota/status/2128329678633287903)
+
+Deux jours plus tôt, la NSA avait publié [« Immediate Actions: Push Toward PQC »](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), un avis qui demande de passer « immédiatement » à la cryptographie post-quantique. Il ne lie que les systèmes de défense américains, mais son communiqué parle de découvertes récentes qui affaibliraient des systèmes en service, et pendant deux jours mon fil X n'a parlé que de ça. [Octave Klaba](https://x.com/olesovhcom), le fondateur d'OVHcloud, en a tiré [un guide complet sur le blog d'OVHcloud](https://blog.ovhcloud.com/fr/posts/rsa-ecc-switch-paic-encryption/), serveur par serveur. Chez Qraft, on a pris la semaine pour regarder ce que ça voulait dire chez nous, en commençant par [orca-host](https://github.com/qrafttech/orca-host), le serveur où tournent nos agents de code.
 
 C'est le bon endroit pour commencer : tout y passe. Le code de nos clients, les tokens GitHub, Google, Notion, Slack, et les terminaux des agents que je suis depuis mon laptop ou mon téléphone. Exactement ce qu'un attaquant aurait intérêt à enregistrer aujourd'hui pour le déchiffrer dans quelques années (« harvest now, decrypt later »).
 
@@ -17,7 +21,7 @@ Un ordinateur quantique casserait RSA et les courbes elliptiques, donc deux chos
 
 L'échange de clés, c'est maintenant : un trafic enregistré aujourd'hui sera lisible le jour où la machine existe. La parade est déjà là, sous forme d'échange hybride, la courbe classique X25519 combinée à ML-KEM-768. En TLS 1.3, c'est le groupe `X25519MLKEM768` ; en SSH, l'algorithme `mlkem768x25519-sha256` (OpenSSH 9.9 et plus). Il faut que le client et le serveur le proposent tous les deux, sinon la connexion retombe sur X25519 seul, sans erreur ni avertissement.
 
-Les signatures, c'est un autre chantier. Une signature déjà vérifiée ne se falsifie pas après coup, mais il faudra changer d'algorithme avant que les clés actuelles deviennent forgeables, et l'écosystème n'est pas prêt. [Jim Manico](https://x.com/manicode), formateur en sécurité applicative, l'a dit sans détour en réponse à [Matthew Prince](https://x.com/eastdakota), le CEO de Cloudflare :
+Les signatures, c'est un autre chantier. Une signature déjà vérifiée ne se falsifie pas après coup, mais il faudra changer d'algorithme avant que les clés actuelles deviennent forgeables, et l'écosystème n'est pas prêt. [Jim Manico](https://x.com/manicode), formateur en sécurité applicative, l'a dit sans détour en réponse à un autre message de Matthew Prince :
 
 [![Jim Manico répond à Matthew Prince : suivre l'avis de la NSA n'est pas praticable tout de suite, les JWT signés en post-quantique ne tiennent pas dans un cookie et les autorités de certification ne signent pas encore en post-quantique](tweet-manicode.jpg)](https://x.com/manicode/status/2128404406911782984)
 
@@ -65,7 +69,7 @@ Tout le reste de l'image tournait sur `debian:12-slim`, donc sur OpenSSL 3.0. De
 
 On a vu la même chose chez un client, en plus parlant. Son front, derrière un load balancer et un CDN récents, négocie déjà `X25519MLKEM768` gratuitement. Mais son API appelle OpenAI et Anthropic depuis une image en Debian 12 : ces appels sortants, avec les clés d'API et tout ce qu'on envoie au modèle, partent en échange classique. Le serveur d'en face sait faire, c'est le client qui ne propose pas. Passer l'image en Debian 13 (OpenSSL 3.5) suffit.
 
-C'est ce qu'on a fait sur orca-host dans la [PR #110](https://github.com/qrafttech/orca-host/pull/110) : `debian:13-slim` partout, et le build officiel de la dernière LTS de Node (26.14.0) au lieu du paquet Debian. Pour Node, ce n'est pas une question de TLS, le Node 20 de Debian 13 se lierait aussi à OpenSSL 3.5, mais il n'est plus maintenu depuis avril. Côté paquets, seuls les noms en `t64` ont changé (`libasound2t64`, `libcups2t64`…). Mesuré sur l'image construite, en lisant le ClientHello de chaque outil :
+C'est ce qu'on a fait sur orca-host dans la [PR #110](https://github.com/qrafttech/orca-host/pull/110) : `debian:13-slim` partout, et le build officiel de la dernière LTS de Node (26.14.0) au lieu du paquet Debian. Pour Node, ce n'est pas une question de TLS, le Node 20 de Debian 13 se lierait aussi à OpenSSL 3.5, mais il n'est plus maintenu depuis avril. Côté paquets, seuls les noms en `t64` ont changé (`libasound2t64`, `libcups2t64`…). L'image tourne maintenant sur notre serveur. Mesuré en lisant le ClientHello de chaque outil :
 
 | | Debian 12 | Debian 13 |
 |---|---|---|
@@ -77,7 +81,7 @@ C'est ce qu'on a fait sur orca-host dans la [PR #110](https://github.com/qraftte
 
 git est resté classique malgré Debian 13. Le git de Debian passe par `libcurl-gnutls`, et le GnuTLS de Debian 13 est compilé sans ML-KEM. Et même avec un client hybride, github.com n'accepte que X25519 en HTTPS. Le code qu'on clone et qu'on pousse, et le token qui l'autorise, passaient donc sous un échange de clés classique.
 
-Le SSH de GitHub, lui, négocie `mlkem768x25519-sha256`. La [PR #111](https://github.com/qrafttech/orca-host/pull/111) ajoute OpenSSH 10 à l'image et fait passer git en SSH, en option : une clé dédiée au serveur, déclarée sur GitHub, et une réécriture des URLs `https://github.com/` en `git@github.com:` dans l'environnement des agents. La config SSH n'autorise que les deux échanges post-quantiques, avec les clés d'hôte de GitHub épinglées :
+Le SSH de GitHub, lui, négocie `mlkem768x25519-sha256`. La [PR #111](https://github.com/qrafttech/orca-host/pull/111) ajoute OpenSSH 10 à l'image et fait passer git en SSH, en option : une clé dédiée au serveur, déclarée sur GitHub, et une réécriture des URLs `https://github.com/` en `git@github.com:` dans l'environnement des agents. C'est mergé, mais pas encore activé chez nous : la clé du serveur reste à créer. La config SSH n'autorise que les deux échanges post-quantiques, avec les clés d'hôte de GitHub épinglées :
 
 ```ssh-config
 Host github.com
