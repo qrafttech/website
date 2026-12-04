@@ -11,7 +11,7 @@ On Thursday, December 3, [Matthew Prince](https://x.com/eastdakota), Cloudflare'
 
 [![Matthew Prince: do not ignore this, do not underestimate it, it is urgent to move encrypted systems to post-quantum standards, quoting the joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle and SpaceX](tweet-eastdakota.jpg)](https://x.com/eastdakota/status/2128329678633287903)
 
-Two days earlier, the NSA had published ["Immediate Actions: Push Toward PQC"](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), an advisory asking to move "immediately" to post-quantum cryptography. It only binds US defense systems, but its press release mentions recent discoveries that would weaken systems in use, and for two days my X feed talked about nothing else. [Octave Klaba](https://x.com/olesovhcom), OVHcloud's founder, turned it into [a full guide on the OVHcloud blog](https://blog.ovhcloud.com/en/posts/rsa-ecc-switch-paic-encryption/), server by server. At Qraft, we took the week to look at what it meant for us, starting with [orca-host](https://github.com/qrafttech/orca-host), the server our coding agents run on.
+Two days earlier, the NSA had published ["Immediate Actions: Push Toward PQC"](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), an advisory asking to move "immediately" to post-quantum cryptography. It only binds US defense systems, but its press release mentions recent discoveries that would weaken systems in use, and for two days my X feed talked about nothing else. [Octave Klaba](https://x.com/olesovhcom), OVHcloud's founder, turned it into [a full guide on the OVHcloud blog](https://blog.ovhcloud.com/en/posts/rsa-ecc-switch-paic-encryption/), server by server. At Qraft, from Thursday morning to Friday noon, we looked at what it meant for us, starting with [orca-host](https://github.com/qrafttech/orca-host), the server our coding agents run on.
 
 It's the right place to start: everything goes through it. Our clients' code, the GitHub, Google, Notion and Slack tokens, and the agents' terminals I follow from my laptop or my phone. Exactly what an attacker would want to record today and decrypt in a few years.
 
@@ -25,7 +25,7 @@ Signatures are another project. A signature that has already been verified can't
 
 [![Jim Manico replies to Matthew Prince: following the NSA advice isn't practical right away, post-quantum signed JWTs don't fit in a cookie and certificate authorities don't sign with post-quantum algorithms yet](tweet-manicode.jpg)](https://x.com/manicode/status/2128404406911782984)
 
-He's right about signatures. For the key exchange, though, almost everything already exists: that's what we spent the week on.
+He's right about signatures. For the key exchange, though, almost everything already exists: that's what we worked on.
 
 ## Telling whether a connection is already post-quantum
 

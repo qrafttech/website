@@ -11,7 +11,7 @@ Jeudi 3 décembre, [Matthew Prince](https://x.com/eastdakota), le CEO de Cloudfl
 
 [![Matthew Prince : ne pas ignorer ni sous-estimer, il est urgent de passer les systèmes chiffrés aux standards post-quantiques, en citant la déclaration commune d'Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle et SpaceX](tweet-eastdakota.jpg)](https://x.com/eastdakota/status/2128329678633287903)
 
-Deux jours plus tôt, la NSA avait publié [« Immediate Actions: Push Toward PQC »](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), un avis qui demande de passer « immédiatement » à la cryptographie post-quantique. Il ne lie que les systèmes de défense américains, mais son communiqué parle de découvertes récentes qui affaibliraient des systèmes en service, et pendant deux jours mon fil X n'a parlé que de ça. [Octave Klaba](https://x.com/olesovhcom), le fondateur d'OVHcloud, en a tiré [un guide complet sur le blog d'OVHcloud](https://blog.ovhcloud.com/fr/posts/rsa-ecc-switch-paic-encryption/), serveur par serveur. Chez Qraft, on a pris la semaine pour regarder ce que ça voulait dire chez nous, en commençant par [orca-host](https://github.com/qrafttech/orca-host), le serveur où tournent nos agents de code.
+Deux jours plus tôt, la NSA avait publié [« Immediate Actions: Push Toward PQC »](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), un avis qui demande de passer « immédiatement » à la cryptographie post-quantique. Il ne lie que les systèmes de défense américains, mais son communiqué parle de découvertes récentes qui affaibliraient des systèmes en service, et pendant deux jours mon fil X n'a parlé que de ça. [Octave Klaba](https://x.com/olesovhcom), le fondateur d'OVHcloud, en a tiré [un guide complet sur le blog d'OVHcloud](https://blog.ovhcloud.com/fr/posts/rsa-ecc-switch-paic-encryption/), serveur par serveur. Chez Qraft, de jeudi matin à vendredi midi, on a regardé ce que ça voulait dire chez nous, en commençant par [orca-host](https://github.com/qrafttech/orca-host), le serveur où tournent nos agents de code.
 
 C'est le bon endroit pour commencer : tout y passe. Le code de nos clients, les tokens GitHub, Google, Notion, Slack, et les terminaux des agents que je suis depuis mon laptop ou mon téléphone. Exactement ce qu'un attaquant aurait intérêt à enregistrer aujourd'hui pour le déchiffrer dans quelques années.
 
@@ -25,7 +25,7 @@ Les signatures, c'est un autre chantier. Une signature déjà vérifiée ne se f
 
 [![Jim Manico répond à Matthew Prince : suivre l'avis de la NSA n'est pas praticable tout de suite, les JWT signés en post-quantique ne tiennent pas dans un cookie et les autorités de certification ne signent pas encore en post-quantique](tweet-manicode.jpg)](https://x.com/manicode/status/2128404406911782984)
 
-Il a raison pour les signatures. Pour l'échange de clés, en revanche, presque tout existe déjà : c'est là-dessus qu'on a passé la semaine.
+Il a raison pour les signatures. Pour l'échange de clés, en revanche, presque tout existe déjà : c'est là-dessus qu'on a travaillé.
 
 ## Savoir si une connexion est déjà post-quantique
 
