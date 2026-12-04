@@ -13,13 +13,13 @@ On Thursday, December 3, [Matthew Prince](https://x.com/eastdakota), Cloudflare'
 
 Two days earlier, the NSA had published ["Immediate Actions: Push Toward PQC"](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), an advisory asking to move "immediately" to post-quantum cryptography. It only binds US defense systems, but its press release mentions recent discoveries that would weaken systems in use, and for two days my X feed talked about nothing else. [Octave Klaba](https://x.com/olesovhcom), OVHcloud's founder, turned it into [a full guide on the OVHcloud blog](https://blog.ovhcloud.com/en/posts/rsa-ecc-switch-paic-encryption/), server by server. At Qraft, we took the week to look at what it meant for us, starting with [orca-host](https://github.com/qrafttech/orca-host), the server our coding agents run on.
 
-It's the right place to start: everything goes through it. Our clients' code, the GitHub, Google, Notion and Slack tokens, and the agents' terminals I follow from my laptop or my phone. Exactly what an attacker would want to record today and decrypt in a few years ("harvest now, decrypt later").
+It's the right place to start: everything goes through it. Our clients' code, the GitHub, Google, Notion and Slack tokens, and the agents' terminals I follow from my laptop or my phone. Exactly what an attacker would want to record today and decrypt in a few years.
 
 ## What can be done today, and what will wait
 
 A quantum computer would break RSA and elliptic curves, so two things: the key exchange that encrypts a connection, and signatures. They don't have the same urgency.
 
-The key exchange is now: traffic recorded today becomes readable the day the machine exists. The fix already exists, as a hybrid exchange, the classical X25519 curve combined with ML-KEM-768. In TLS 1.3, it's the `X25519MLKEM768` group; in SSH, the `mlkem768x25519-sha256` algorithm (OpenSSH 9.9 and later). Both client and server must offer it, otherwise the connection falls back to X25519 alone, with no error or warning.
+The key exchange is now, because of "harvest now, decrypt later": traffic recorded today becomes readable the day the machine exists. The fix already exists, as a hybrid exchange, the classical X25519 curve combined with ML-KEM-768. In TLS 1.3, it's the `X25519MLKEM768` group; in SSH, the `mlkem768x25519-sha256` algorithm (OpenSSH 9.9 and later). Both client and server must offer it, otherwise the connection falls back to X25519 alone, with no error or warning.
 
 Signatures are another project. A signature that has already been verified can't be forged after the fact, but the algorithm will have to change before today's keys become forgeable, and the ecosystem isn't ready. [Jim Manico](https://x.com/manicode), an application security trainer, said so bluntly in reply to another post by Matthew Prince:
 
