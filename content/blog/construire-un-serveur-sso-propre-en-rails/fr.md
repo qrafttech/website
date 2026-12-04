@@ -1,7 +1,7 @@
 ---
 title: "Construire un serveur SSO propre en Rails"
 slug: construire-un-serveur-sso-propre-en-rails
-date: 2026-12-14
+date: 2026-12-17
 author: "Nicolas Rouanne"
 cover: "cover-fr.jpg"
 excerpt: "Une exploration : un serveur d'authentification en Rails avec Devise, Doorkeeper et OpenID Connect, des API qui vérifient ses jetons seules, et un navigateur qui ne garde aucun refresh token."

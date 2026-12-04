@@ -1,7 +1,7 @@
 ---
 title: "Building a clean SSO server in Rails"
 slug: building-a-clean-sso-server-in-rails
-date: 2026-12-14
+date: 2026-12-17
 author: "Nicolas Rouanne"
 cover: "cover-en.jpg"
 excerpt: "An exploration: an auth server in Rails with Devise, Doorkeeper and OpenID Connect, APIs that verify its tokens by themselves, and a browser that keeps no refresh token."
