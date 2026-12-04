@@ -1,7 +1,7 @@
 ---
 title: "Jev et OpenAI Decisions : bons pour trancher, pas pour classer des réponses ouvertes"
 slug: jev-et-openai-decisions-bons-pour-trancher-pas-pour-classer-des-reponses-ouvertes
-date: 2026-11-19
+date: 2026-12-28
 cover: "cover-fr.jpg"
 author: "Romain Dreidemy"
 ---
@@ -50,7 +50,7 @@ On a écrit 120 réponses sur une app bancaire, avec 8 catégories bien distinct
 | GPT, choix unique | 97,5 % | 12,3 s | 0,0012 $ |
 | Jev, choix unique | 95,0 % | 3,2 s | 0,0025 $ |
 
-Jev est quatre fois plus rapide, et avec deux réglages il monte à 90 %. Encourageant, sauf que le jeu est facile, et que les réponses attendues ont été écrites par Claude, un modèle de la même famille que GPT. D'où un deuxième test.
+Jev est quatre fois plus rapide, et avec deux réglages il monte à 90 %. Encourageant, sauf que le jeu est facile, et que les réponses attendues ont été écrites par Claude : un LLM qui lit les réponses comme GPT, ce qui avantage GPT. D'où un deuxième test.
 
 ## Deuxième test : une vraie codification de prod
 
@@ -157,7 +157,7 @@ end
 
 Le `call` de la base passe par le même wrapper que tous nos appels LLM : chaque détection arrive dans Langfuse avec son coût et son utilisateur (le wrapper est décrit dans [notre article sur l'observabilité LLM](https://qraft.tech/blog/observabilite-llm-ce-que-langfuse-voit-et-ce-qu-il-ne-voit-pas)).
 
-Les règles ont pris plus de temps que le modèle. Une revue de code a trouvé deux pièges avant le merge : une ancienne carte pouvait passer en PII sur une sauvegarde sans rapport, en plein terrain, et un client passant par notre serveur MCP ne pouvait pas annuler une détection. Désormais :
+Les règles ont pris plus de temps que le modèle. Une ancienne carte ne doit pas passer en PII sur une sauvegarde sans rapport, en plein terrain, et un client qui passe par notre serveur MCP doit pouvoir annuler une détection. D'où :
 
 - l'option est cochée au-delà de 0,8, avec la mention « Detected automatically » ;
 - la détection ne tourne qu'à la création de la question ou quand son texte change ;
@@ -172,8 +172,4 @@ Sur ses cinq premiers jours en prod : 44 appels, aucun échec, environ 250 token
 
 Un modèle de décision n'est pas un LLM moins cher. Il est excellent sur une question oui/non bien posée, et mauvais dès qu'il faut comparer plusieurs options liées, ce qui est exactement le cas d'une codification.
 
-Ce qui reste :
-
-- Corriger la trentaine de questions PII déjà en prod, et brancher la détection sur les autres générateurs de questionnaires.
-- Tester Decisions sur les codifications à choix unique, où sa catégorie principale est juste dans 86 % des cas.
-- Travailler GPT lui-même : on relance une codification, et une réponse sur cinq change de codes 😅
+Pour les codifications à choix unique, où sa catégorie principale est juste dans 86 % des cas, Decisions mérite encore un test. Et le chiffre qui nous a le plus surpris ne vient pas des modèles de décision : on relance une codification GPT, et une réponse sur cinq change de codes 😅
