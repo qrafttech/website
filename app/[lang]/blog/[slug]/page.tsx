@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import Markdown from "@/app/components/Markdown";
+import ArticleCta from "@/app/components/ArticleCta";
 import JsonLd from "@/app/components/JsonLd";
 import Wrap from "@/components/Wrap";
 import Eyebrow from "@/components/Eyebrow";
@@ -177,6 +178,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </article>
         </div>
       </Wrap>
+      <ArticleCta cta={t.blog.cta} />
     </main>
   );
 }

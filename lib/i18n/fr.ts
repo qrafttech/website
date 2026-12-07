@@ -355,6 +355,16 @@ const blog = {
     body: "Cet article n’existe pas ou a été supprimé.",
     cta: "Retour aux articles",
   },
+  cta: {
+    eyebrow: "Travailler avec nous",
+    title: "Vous voulez la même chose chez vous ?",
+    lead: "Nous aidons les équipes de dev à travailler avec des agents de code : l’environnement, le workflow, la revue, les tests. En 30 minutes, nous regardons comment vous travaillez et nous identifions vos axes d’amélioration. Vous les mettez en place vous-mêmes, ou vous nous les confiez.",
+    book: { label: "30 minutes avec Nicolas", href: BOOKING_URL },
+    write: {
+      label: `Écrire à ${CONTACT_EMAIL}`,
+      href: `mailto:${CONTACT_EMAIL}`,
+    },
+  },
 } as const;
 
 const notFound = {
