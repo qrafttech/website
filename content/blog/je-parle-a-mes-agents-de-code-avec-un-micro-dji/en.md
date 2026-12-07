@@ -1,7 +1,7 @@
 ---
 title: "I talk to my coding agents with a DJI mic"
 slug: i-talk-to-my-coding-agents-with-a-dji-mic
-date: 2026-12-14
+date: 2026-12-10
 author: "Nicolas Rouanne"
 cover: "cover.jpg"
 social: "social.jpg"
