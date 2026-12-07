@@ -28,6 +28,9 @@ interface DiptychProps {
   side?: keyof typeof COLUMNS;
   /** Which half is the wider one. */
   emphasis?: keyof typeof COLUMNS["right"];
+  /** Put the proof above the text below `nav`, where the halves stack. The
+   *  text still comes first in the DOM. */
+  proofFirst?: boolean;
   gutter?: string;
   className?: string;
 }
@@ -37,6 +40,7 @@ export default function Diptych({
   proof,
   side = "right",
   emphasis = "even",
+  proofFirst = false,
   gutter = GUTTER,
   className,
 }: DiptychProps) {
@@ -51,7 +55,13 @@ export default function Diptych({
       style={{ columnGap: gutter, rowGap: ROW_GAP }}
     >
       <div className={clsx("min-w-0", flip && "nav:order-2")}>{text}</div>
-      <div className={clsx("relative min-w-0", flip && "nav:order-1")}>
+      <div
+        className={clsx(
+          "relative min-w-0",
+          proofFirst && "order-first",
+          flip ? "nav:order-1" : proofFirst && "nav:order-none"
+        )}
+      >
         <span
           aria-hidden="true"
           className="absolute inset-y-0 z-[1] hidden w-px bg-line nav:block"

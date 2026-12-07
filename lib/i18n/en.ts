@@ -260,77 +260,58 @@ const origine = {
 
 const victoires = {
   id: "proof",
-  title: [{ text: "What it looks like " }, { text: "for real", accent: true }],
-  lead: "AI agents in production, prototypes, platforms. When we have written about a project, the articles that show how it is built are listed with it.",
-  stackLabel: "Stack:",
-  integrationsLabel: "Integrations:",
-  readsLabel: "Read:",
-  cases: [
+  title: [
+    { text: "What it looks like " },
+    { text: "for real", accent: true },
+  ] as RichText,
+  lead: "AI agents in production, prototypes, platforms, and a page for each.",
+  caseLabel: "See the project",
+  featured: [
     {
       slug: "episto",
-      what: "Episto does market research with respondents recruited on social media, and 44 AI agents are in production on its platform.",
-      note: "They sit on a single foundation: shared tools, one agent per use, and every call traced in Langfuse. That tracing is what showed that 18% of the AI cost came from the quality judge. We also tool up the team: a Sentry alert becomes a fix PR to review, 7 in five weeks with 6 merged, and the tech OKRs (review, tests, CI time) flow from GitHub into PostHog.",
-      reads: [
+      headline: "AI agents in production, each one traced and evaluated.",
+      figures: [
+        { value: "44", label: "AI agents in production" },
+        { value: "18%", label: "of the AI cost came from the quality judge" },
         {
-          label: "From Sentry alert to fix PR",
-          href: "/blog/from-sentry-alert-to-fix-pr-a-cloudflare-worker-a-claude-routine-and-a-github-workflow",
-        },
-        {
-          label: "What Langfuse sees",
-          href: "/blog/llm-observability-what-langfuse-sees-and-what-it-doesn-t",
-        },
-        {
-          label: "Tech OKRs in PostHog",
-          href: "/blog/tracking-a-team-s-tech-okrs-in-posthog-straight-from-github-actions",
+          value: "6 of 7",
+          label: "fix PRs merged, opened from a Sentry alert",
         },
       ],
     },
     {
       slug: "telaqua",
-      what: "Telaqua sells irrigation equipment, and its map shows sales reps the large irrigated farms that are not customers yet.",
-      note: "On a Sentinel-2 base layer, the fields are outlined by an open-source model, and irrigation is inferred from vegetation and evapotranspiration: 9,000 fields measured month by month, across two study areas in Senegal and Côte d’Ivoire. The map crosses those measurements with the customer base, land deals, OpenStreetMap and Google Places. An agent then looks up the farmers in an area, their contacts, their crops and their buying signals, every fact with its source, in 8 minutes and for $1 at most per search.",
-      reads: [
-        {
-          label: "A map to find irrigated fields",
-          href: "/blog/a-map-to-help-sales-reps-find-irrigated-fields",
-        },
-        {
-          label: "Drawing every field with an AI model",
-          href: "/blog/drawing-every-field-on-a-map-with-an-ai-model",
-        },
+      headline: "The prospects on the map, before they call.",
+      figures: [
+        { value: "9,000", label: "fields measured month by month" },
+        { value: "8 min", label: "to find the growers in an area" },
+        { value: "$1", label: "at most per search" },
       ],
     },
     {
       slug: "chutt",
-      what: "CHUTT wants to raise low existing buildings, such as retail parks and supermarkets, to create housing on top.",
-      note: "Before there was even a spec, we built a 3D map of Marseille in a few days, so the need could be discussed on something concrete. It is there to qualify the buildings that could take extra storeys: you click a building, simulate raising it, and the flood zones show on top. Everything comes from public data, IGN BD TOPO, Géorisques and Géoplateforme, with no server, and every number on screen has its source.",
-      reads: [
-        {
-          label: "A 3D GIS prototype in Marseille",
-          href: "/blog/building-a-3d-gis-prototype-for-urban-hybridization-in-marseille",
-        },
+      headline: "A 3D map of Marseille, in a few days.",
+      figures: [
+        { value: "+10 m", label: "simulated on the clicked building" },
+        { value: "100%", label: "public data, IGN and Géorisques" },
+        { value: "0", label: "servers to run" },
       ],
     },
+  ],
+  more: [
     {
       slug: "easiware",
-      what: "easiware-start, their new customer service product, needed someone to run the engineering.",
-      note: "The team of eight had a problem with velocity, quality and seniority. Nicolas and Alexis took over technical leadership and migrated the microservices to a NestJS monolith without ever stopping delivery, because at eight people a well-structured monolith was enough. After a year, Qraft recruited its own replacement and easiware brought the project back in house.",
+      headline:
+        "Tech leadership for a team of eight, without stopping delivery.",
     },
     {
       slug: "cevidentia",
-      what: "We built a platform for trying on and buying glasses online, with the back office that goes with it.",
-      note: "The optician drives the customer’s screen over WebSockets during the eye test, quotes are signed electronically and each retail brand gets its own theme on its own subdomain. It all sits on a single codebase, because one codebase per brand would have meant fixing every bug as many times as there are brands. We are still shipping changes to it in production.",
+      headline: "Glasses tried on online, the eye test guided by the optician.",
     },
     {
       slug: "embarq",
-      what: "Embarq is an umbrella employment company: freelancer onboarding, assignments, invoicing and salaries all run through its web and mobile applications.",
-      note: "Admins drive the assignments, the invoicing and the salary payments; freelancers sign their contracts and file their timesheets. A single Rails API, exposed over GraphQL, serves the web and the mobile app, because business rules this dense should only be written once. The iOS and Android app covers the full scope of the web.",
-      reads: [
-        {
-          label: "Our own HTML-to-PDF API",
-          href: "/blog/why-we-built-our-own-html-to-pdf-api",
-        },
-      ],
+      headline:
+        "Umbrella employment, from contract to payslip, on web and mobile.",
     },
   ],
   others: [
@@ -430,6 +411,11 @@ const clients: readonly Client[] = [
       { label: "RubyLLM" },
     ],
     integrations: ["Langfuse", "Sentry", "PostHog"],
+    articles: [
+      "from-sentry-alert-to-fix-pr-a-cloudflare-worker-a-claude-routine-and-a-github-workflow",
+      "llm-observability-what-langfuse-sees-and-what-it-doesn-t",
+      "tracking-a-team-s-tech-okrs-in-posthog-straight-from-github-actions",
+    ],
   },
   {
     slug: "telaqua",
@@ -465,6 +451,10 @@ const clients: readonly Client[] = [
       "Google Places",
       "Land Matrix",
     ],
+    articles: [
+      "a-map-to-help-sales-reps-find-irrigated-fields",
+      "drawing-every-field-on-a-map-with-an-ai-model",
+    ],
   },
   {
     slug: "chutt",
@@ -486,6 +476,9 @@ const clients: readonly Client[] = [
       { label: "MapLibre", icon: "maplibre" },
     ],
     integrations: ["IGN BD TOPO", "Géorisques", "Géoplateforme"],
+    articles: [
+      "building-a-3d-gis-prototype-for-urban-hybridization-in-marseille",
+    ],
   },
   {
     slug: "hellio",
@@ -613,6 +606,7 @@ const clients: readonly Client[] = [
       { label: "AWS S3", icon: "amazonwebservices" },
     ],
     integrations: ["DocuSign", "Sendgrid", "Upflow", "HubSpot"],
+    articles: ["why-we-built-our-own-html-to-pdf-api"],
   },
   {
     slug: "billi",
@@ -741,6 +735,7 @@ const caseUi = {
   ctaTitle: "Got a product to ship?",
   ctaLabel: "Talk to the team",
   screenshotAlt: "Screenshot of the %s project",
+  articles: "Further reading",
 } as const;
 
 /* --- The cowork ------------------------------------------------------------ */

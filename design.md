@@ -123,6 +123,13 @@ inline mono link row above it. No link columns, no social icon row.
 - Marketing pages MAY use the terminal, portraits and documentary photographs,
   stack icons and client logos as proof panels. No new enrichment tiers without
   amending this file.
+- The Réalisations section (amended 2026-12-07): each case shows its product
+  screenshot as its proof panel, beside one headline and two or three figures,
+  each figure sourced on the case page or in its articles. A case with no
+  screenshot sets its first figure large on `ink`, over one square per unit
+  when it is a count, the pixels of the wordmark's Q. The stack, the
+  integrations and the articles stay on the case page, which lists the
+  articles with their covers.
 - A client logo is a mark on the case it belongs to: greyscale, at label
   height, subordinate to the prose and the stack lines it sits with. Never
   sized or grouped so the marks read on their own — that is a wall, and the

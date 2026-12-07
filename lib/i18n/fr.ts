@@ -267,76 +267,55 @@ const victoires = {
     { text: "Ce que ça donne " },
     { text: "en vrai", accent: true },
   ] as RichText,
-  lead: "Des agents IA en production, des prototypes, des plateformes. Quand nous avons écrit sur un projet, les articles qui montrent comment il est construit sont listés avec lui.",
-  stackLabel: "Stack :",
-  integrationsLabel: "Intégrations :",
-  readsLabel: "À lire :",
-  cases: [
+  lead: "Des agents IA en production, des prototypes, des plateformes, et une page pour chacun.",
+  caseLabel: "Voir le projet",
+  featured: [
     {
       slug: "episto",
-      what: "Episto mène des études de marché dont les répondants sont recrutés sur les réseaux sociaux, et 44 agents IA y tournent en production.",
-      note: "Ils reposent sur un seul socle : des outils partagés, un agent par usage, et chaque appel tracé dans Langfuse. C’est ce traçage qui a montré que 18 % du coût IA venait du juge qualité. Nous outillons aussi l’équipe : une alerte Sentry devient une PR de fix à relire, 7 en cinq semaines dont 6 mergées, et les OKR tech (relecture, tests, temps de CI) remontent de GitHub dans PostHog.",
-      reads: [
+      headline: "Des agents IA en production, chacun tracé et évalué.",
+      figures: [
+        { value: "44", label: "agents IA en production" },
+        { value: "18 %", label: "du coût IA venait du juge qualité" },
         {
-          label: "De l’alerte Sentry à la PR de fix",
-          href: "/blog/de-l-alerte-sentry-a-la-pr-de-fix-un-cloudflare-worker-une-routine-claude-et-un-workflow-github",
-        },
-        {
-          label: "Ce que Langfuse voit",
-          href: "/blog/observabilite-llm-ce-que-langfuse-voit-et-ce-qu-il-ne-voit-pas",
-        },
-        {
-          label: "Les OKR tech dans PostHog",
-          href: "/blog/suivre-les-okr-tech-d-une-equipe-dans-posthog-depuis-github-actions",
+          value: "6 sur 7",
+          label: "PR de fix mergées, ouvertes depuis une alerte Sentry",
         },
       ],
     },
     {
       slug: "telaqua",
-      what: "Telaqua vend du matériel d’irrigation, et sa carte montre aux commerciaux les grandes exploitations irriguées qui ne sont pas encore clientes.",
-      note: "Sur un fond Sentinel-2, les champs sont détourés par un modèle open source, et l’irrigation est déduite de la végétation et de l’évapotranspiration : 9 000 champs mesurés mois par mois, sur deux zones d’étude au Sénégal et en Côte d’Ivoire. La carte croise ces mesures avec la base clients, les transactions foncières, OpenStreetMap et Google Places. Un agent cherche ensuite les exploitants d’une zone, leurs contacts, leurs cultures et leurs signaux d’achat, chaque fait avec sa source, en 8 minutes et pour 1 $ au plus par recherche.",
-      reads: [
-        {
-          label: "Une carte pour trouver les champs irrigués",
-          href: "/blog/une-carte-pour-aider-des-commerciaux-a-trouver-les-champs-irrigues",
-        },
-        {
-          label: "Dessiner chaque champ avec un modèle IA",
-          href: "/blog/dessiner-chaque-champ-d-une-carte-avec-un-modele-ia",
-        },
+      headline: "Les prospects sur la carte, avant qu’ils appellent.",
+      figures: [
+        { value: "9 000", label: "champs mesurés mois par mois" },
+        { value: "8 min", label: "pour trouver les exploitants d’une zone" },
+        { value: "1 $", label: "au plus par recherche" },
       ],
     },
     {
       slug: "chutt",
-      what: "CHUTT veut surélever des bâtiments bas existants, comme les zones commerciales et les supermarchés, pour y créer des logements.",
-      note: "Avant même le cahier des charges, nous avons construit en quelques jours une carte 3D de Marseille, pour discuter du besoin sur quelque chose de concret. Elle sert à qualifier les bâtiments qui peuvent être surélevés : on clique sur un bâtiment, on simule une surélévation, et les zones inondables s’affichent par-dessus. Tout vient des données publiques, IGN BD TOPO, Géorisques et Géoplateforme, sans serveur, et chaque chiffre à l’écran a sa source.",
-      reads: [
-        {
-          label: "Un prototype SIG 3D à Marseille",
-          href: "/blog/construire-un-prototype-sig-3d-pour-l-hybridation-urbaine-a-marseille",
-        },
+      headline: "Une carte 3D de Marseille, en quelques jours.",
+      figures: [
+        { value: "+10 m", label: "simulés sur le bâtiment cliqué" },
+        { value: "100 %", label: "données publiques, IGN et Géorisques" },
+        { value: "0", label: "serveur à faire tourner" },
       ],
     },
+  ],
+  more: [
     {
       slug: "easiware",
-      what: "easiware-start, leur nouveau produit de service client, cherchait une direction technique.",
-      note: "L’équipe de huit personnes avait un problème de vélocité, de qualité et de séniorité. Nicolas et Alexis ont pris la direction technique et migré les micro-services vers un monolithe NestJS sans jamais arrêter de livrer, parce qu’à huit, un monolithe bien structuré suffisait. Après un an, Qraft a recruté son propre remplaçant, et easiware a réinternalisé le projet.",
+      headline:
+        "La direction technique d’une équipe de huit, sans arrêter de livrer.",
     },
     {
       slug: "cevidentia",
-      what: "Nous avons construit une plateforme d’essayage et de vente de lunettes en ligne, avec le backoffice qui va avec.",
-      note: "L’opticien guide l’écran du client via WebSockets pendant le test de vue, les devis se signent électroniquement et chaque enseigne a son thème sur son sous-domaine. Le tout tient sur une seule base de code, parce qu’une base par enseigne aurait voulu dire corriger chaque bug autant de fois qu’il y a d’enseignes. Nous la faisons évoluer en production.",
+      headline:
+        "Des lunettes essayées en ligne, le test de vue guidé par l’opticien.",
     },
     {
       slug: "embarq",
-      what: "Embarq fait du portage salarial : onboarding des indépendants, missions, facturation et salaires passent par ses applications web et mobile.",
-      note: "Les admins pilotent les missions, la facturation et le versement des salaires ; les indépendants signent leurs contrats et remplissent leurs comptes rendus d’activité. Une seule API Rails, exposée en GraphQL, sert le web et l’application mobile, parce que des règles métier de cette densité ne doivent être écrites qu’une fois. L’app iOS et Android reprend tout le périmètre du web.",
-      reads: [
-        {
-          label: "Notre propre API HTML-to-PDF",
-          href: "/blog/pourquoi-nous-avons-construit-notre-propre-api-html-to-pdf",
-        },
-      ],
+      headline:
+        "Le portage salarial, du contrat au salaire, sur web et mobile.",
     },
   ],
   others: [
@@ -436,6 +415,11 @@ const clients: readonly Client[] = [
       { label: "RubyLLM" },
     ],
     integrations: ["Langfuse", "Sentry", "PostHog"],
+    articles: [
+      "de-l-alerte-sentry-a-la-pr-de-fix-un-cloudflare-worker-une-routine-claude-et-un-workflow-github",
+      "observabilite-llm-ce-que-langfuse-voit-et-ce-qu-il-ne-voit-pas",
+      "suivre-les-okr-tech-d-une-equipe-dans-posthog-depuis-github-actions",
+    ],
   },
   {
     slug: "telaqua",
@@ -471,6 +455,10 @@ const clients: readonly Client[] = [
       "Google Places",
       "Land Matrix",
     ],
+    articles: [
+      "une-carte-pour-aider-des-commerciaux-a-trouver-les-champs-irrigues",
+      "dessiner-chaque-champ-d-une-carte-avec-un-modele-ia",
+    ],
   },
   {
     slug: "chutt",
@@ -492,6 +480,9 @@ const clients: readonly Client[] = [
       { label: "MapLibre", icon: "maplibre" },
     ],
     integrations: ["IGN BD TOPO", "Géorisques", "Géoplateforme"],
+    articles: [
+      "construire-un-prototype-sig-3d-pour-l-hybridation-urbaine-a-marseille",
+    ],
   },
   {
     slug: "hellio",
@@ -619,6 +610,7 @@ const clients: readonly Client[] = [
       { label: "AWS S3", icon: "amazonwebservices" },
     ],
     integrations: ["DocuSign", "Sendgrid", "Upflow", "HubSpot"],
+    articles: ["pourquoi-nous-avons-construit-notre-propre-api-html-to-pdf"],
   },
   {
     slug: "billi",
@@ -747,6 +739,7 @@ const caseUi = {
   ctaTitle: "Un produit à livrer ?",
   ctaLabel: "Échanger avec l’équipe",
   screenshotAlt: "Capture d’écran du projet %s",
+  articles: "À lire",
 } as const;
 
 /* --- Le cowork ------------------------------------------------------------ */

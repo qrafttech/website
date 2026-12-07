@@ -92,6 +92,11 @@ export interface StackItem {
   icon?: StackIconSlug;
 }
 
+export interface CaseFigure {
+  value: string;
+  label: string;
+}
+
 interface ClientPoints {
   title: string;
   items: readonly string[];
@@ -100,7 +105,7 @@ interface ClientPoints {
 export interface Client {
   /** Part of the URL (`/realisations/<slug>`) and the join key for
    *  `lib/client-logos.ts`, `lib/client-screenshots.ts` and
-   *  `victoires.cases[].slug`. **Identical across locales.** */
+   *  `victoires.featured[].slug` / `victoires.more[].slug`. **Identical across locales.** */
   slug: string;
   name: string;
   sector: string;
@@ -113,6 +118,10 @@ export interface Client {
   role: RichText;
   stack?: readonly StackItem[];
   integrations?: readonly string[];
+  /** The articles that show how the case is built: blog slugs of this
+   *  locale (they differ per language), listed with their covers at the
+   *  bottom of the case page. */
+  articles?: readonly string[];
 }
 
 /* --- Cowork --------------------------------------------------------------- */
@@ -222,19 +231,23 @@ export interface Dictionary {
     id: string;
     title: RichText;
     lead: string;
-    stackLabel: string;
-    integrationsLabel: string;
-    /** Opens the line of articles under a case, after its stack. */
-    readsLabel: string;
-    cases: readonly {
+    /** The link from a case to its page. */
+    caseLabel: string;
+    /** The cases that open the section, one diptych each: an image on one
+     *  side, the headline and its figures on the other. */
+    featured: readonly {
       /** Must match a `clients[].slug`, or the case is dropped. */
       slug: string;
-      what: string;
-      note: string;
-      /** The articles that show how the case is built. `href` is the
-       *  locale-relative `/blog/<slug>` of this locale's article — slugs
-       *  differ per language — and gets its locale prefix at render time. */
-      reads?: readonly CtaCopy[];
+      /** One sentence: what the case proves. */
+      headline: string;
+      /** Two or three figures, each sourced in the case's page or articles.
+       *  A case with no screenshot shows its first figure as its image. */
+      figures: readonly CaseFigure[];
+    }[];
+    /** The cases after them, one image card each. */
+    more: readonly {
+      slug: string;
+      headline: string;
     }[];
     /** Rendered by `Rich`, which uses each `href` as written: an English
      *  link carries its own `/en` prefix. */
@@ -303,6 +316,8 @@ export interface Dictionary {
     ctaLabel: string;
     /** `alt` for a project screenshot; `%s` is replaced by the client name. */
     screenshotAlt: string;
+    /** Heads the case's articles. */
+    articles: string;
   };
 
   clients: readonly Client[];
