@@ -307,9 +307,9 @@ const victoires = {
       ],
     },
     {
-      slug: "sig-3d",
-      what: "Une carte 3D de Marseille, construite en quelques jours, avant même le cahier des charges.",
-      note: "Elle sert à qualifier les bâtiments qui peuvent être surélevés : on clique sur un bâtiment, on simule une surélévation, et les zones inondables s’affichent par-dessus. Tout vient des données publiques, IGN BD TOPO, Géorisques et Géoplateforme, sans serveur, et chaque chiffre à l’écran a sa source. Avec un prototype qui tourne, la discussion sur le besoin part de quelque chose de concret.",
+      slug: "chutt",
+      what: "CHUTT veut surélever des bâtiments bas existants, comme les zones commerciales et les supermarchés, pour y créer des logements.",
+      note: "Avant même le cahier des charges, nous avons construit en quelques jours une carte 3D de Marseille, pour discuter du besoin sur quelque chose de concret. Elle sert à qualifier les bâtiments qui peuvent être surélevés : on clique sur un bâtiment, on simule une surélévation, et les zones inondables s’affichent par-dessus. Tout vient des données publiques, IGN BD TOPO, Géorisques et Géoplateforme, sans serveur, et chaque chiffre à l’écran a sa source.",
       reads: [
         {
           label: "Un prototype SIG 3D à Marseille",
@@ -473,18 +473,18 @@ const clients: readonly Client[] = [
     ],
   },
   {
-    slug: "sig-3d",
-    name: "SIG 3D",
-    sector: "Urbanisme · Prototype",
-    lede: "Une carte 3D de Marseille pour qualifier les bâtiments qui peuvent être surélevés, construite en quelques jours à partir des données publiques.",
+    slug: "chutt",
+    name: "CHUTT",
+    sector: "Urbanisme et logement · Prototype SIG 3D",
+    lede: "Une carte 3D de Marseille, construite en quelques jours à partir des données publiques, pour repérer les bâtiments bas sur lesquels CHUTT pourrait créer des logements.",
     website: "chutt.qraft.workers.dev",
     project:
-      "Le client voulait un outil SIG qui aille au-delà de la carte : qualifier les bâtiments qui peuvent être surélevés, c’est-à-dire accueillir des étages sur leur toiture. Plutôt que de partir d’un cahier des charges, nous avons construit en quelques jours un prototype qui tourne. On clique sur un bâtiment de Marseille, on simule une surélévation, et les zones inondables s’affichent par-dessus. Tout vient des données publiques, IGN BD TOPO, Géorisques et Géoplateforme, sans serveur, et chaque chiffre à l’écran a sa source.",
+      "CHUTT veut surélever des bâtiments bas existants, comme les zones commerciales et les supermarchés, pour y créer des logements : c’est ce qu’elle appelle l’Hybridation Urbaine. Il lui fallait un outil SIG qui aille au-delà de la carte et qualifie les bâtiments qui peuvent accueillir des étages sur leur toiture. Plutôt que de partir d’un cahier des charges, nous avons construit en quelques jours un prototype qui tourne. On clique sur un bâtiment de Marseille, on simule une surélévation, et les zones inondables s’affichent par-dessus. Tout vient des données publiques, IGN BD TOPO, Géorisques et Géoplateforme, sans serveur, et chaque chiffre à l’écran a sa source.",
     role: [
       { text: "Qraft a construit le prototype " },
       { text: "en quelques jours", strong: true },
       {
-        text: ", avant le cahier des charges, pour que la discussion sur le besoin parte de quelque chose de concret.",
+        text: ", avant le cahier des charges, pour que la discussion avec CHUTT parte de quelque chose de concret.",
       },
     ],
     stack: [

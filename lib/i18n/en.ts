@@ -301,9 +301,9 @@ const victoires = {
       ],
     },
     {
-      slug: "sig-3d",
-      what: "A 3D map of Marseille, built in a few days, before there was even a spec.",
-      note: "It is there to qualify the buildings that could take extra storeys: you click a building, simulate raising it, and the flood zones show on top. Everything comes from public data, IGN BD TOPO, Géorisques and Géoplateforme, with no server, and every number on screen has its source. With a prototype that runs, the conversation about the need starts from something concrete.",
+      slug: "chutt",
+      what: "CHUTT wants to raise low existing buildings, such as retail parks and supermarkets, to create housing on top.",
+      note: "Before there was even a spec, we built a 3D map of Marseille in a few days, so the need could be discussed on something concrete. It is there to qualify the buildings that could take extra storeys: you click a building, simulate raising it, and the flood zones show on top. Everything comes from public data, IGN BD TOPO, Géorisques and Géoplateforme, with no server, and every number on screen has its source.",
       reads: [
         {
           label: "A 3D GIS prototype in Marseille",
@@ -467,18 +467,18 @@ const clients: readonly Client[] = [
     ],
   },
   {
-    slug: "sig-3d",
-    name: "3D GIS",
-    sector: "Urban planning · Prototype",
-    lede: "A 3D map of Marseille to qualify the buildings that could take extra storeys, built in a few days from public data.",
+    slug: "chutt",
+    name: "CHUTT",
+    sector: "Urban planning and housing · 3D GIS prototype",
+    lede: "A 3D map of Marseille, built in a few days from public data, to find the low buildings where CHUTT could add housing.",
     website: "chutt.qraft.workers.dev",
     project:
-      "The client wanted a GIS tool that went beyond the map: qualifying the buildings that could be raised, that is, take extra storeys on their roof. Rather than start from a spec, we built a working prototype in a few days. You click a building in Marseille, simulate raising it, and the flood zones show on top. Everything comes from public data, IGN BD TOPO, Géorisques and Géoplateforme, with no server, and every number on screen has its source.",
+      "CHUTT wants to raise low existing buildings, such as retail parks and supermarkets, to create housing on top: what it calls Hybridation Urbaine, urban hybridization. It needed a GIS tool that went beyond the map and qualified the buildings that could take extra storeys on their roof. Rather than start from a spec, we built a working prototype in a few days. You click a building in Marseille, simulate raising it, and the flood zones show on top. Everything comes from public data, IGN BD TOPO, Géorisques and Géoplateforme, with no server, and every number on screen has its source.",
     role: [
       { text: "Qraft built the prototype " },
       { text: "in a few days", strong: true },
       {
-        text: ", before the spec, so the conversation about the need could start from something concrete.",
+        text: ", before the spec, so the conversation with CHUTT could start from something concrete.",
       },
     ],
     stack: [

@@ -14,7 +14,7 @@ import santeScreenshot from "@/public/images/sante-screenshot.jpg";
    uncropped, the case page's 16:10 frame cut its layers panel in half. */
 import telaquaScreenshot from "@/public/images/telaqua-screenshot.jpg";
 /* Already 16:10: imported from its article's folder rather than copied. */
-import sig3dScreenshot from "@/content/blog/construire-un-prototype-sig-3d-pour-l-hybridation-urbaine-a-marseille/final-3-surelevation-ortho.jpg";
+import chuttScreenshot from "@/content/blog/construire-un-prototype-sig-3d-pour-l-hybridation-urbaine-a-marseille/final-3-surelevation-ortho.jpg";
 
 export const clientScreenshots: Record<string, readonly StaticImageData[]> = {
   billi: [billi1, billi2],
@@ -25,7 +25,7 @@ export const clientScreenshots: Record<string, readonly StaticImageData[]> = {
   chloe: [chloeScreenshot],
   sante: [santeScreenshot],
   telaqua: [telaquaScreenshot],
-  "sig-3d": [sig3dScreenshot],
+  chutt: [chuttScreenshot],
 };
 
 /**
