@@ -268,6 +268,14 @@ export interface Dictionary {
       body: string;
       cta: string;
     };
+    /** The band after every article: what a reader can ask us for, and how. */
+    cta: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      book: { label: string; href: string };
+      write: { label: string; href: string };
+    };
   };
 
   notFound: {

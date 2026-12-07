@@ -352,6 +352,13 @@ const blog = {
     body: "This article does not exist, or it has been deleted.",
     cta: "Back to the articles",
   },
+  cta: {
+    eyebrow: "Work with us",
+    title: "Want your team to work like this?",
+    lead: "We help dev teams work with coding agents: the setup, the workflow, the review. Thirty minutes is usually enough to know whether we can help, and we will say so even when the answer is no.",
+    book: { label: "Book 30 minutes", href: BOOKING_URL },
+    write: { label: `Email ${CONTACT_EMAIL}`, href: `mailto:${CONTACT_EMAIL}` },
+  },
 } as const;
 
 const notFound = {
