@@ -224,13 +224,21 @@ export interface Dictionary {
     lead: string;
     stackLabel: string;
     integrationsLabel: string;
+    /** Opens the line of articles under a case, after its stack. */
+    readsLabel: string;
     cases: readonly {
       /** Must match a `clients[].slug`, or the case is dropped. */
       slug: string;
       what: string;
       note: string;
+      /** The articles that show how the case is built. `href` is the
+       *  locale-relative `/blog/<slug>` of this locale's article — slugs
+       *  differ per language — and gets its locale prefix at render time. */
+      reads?: readonly CtaCopy[];
     }[];
-    others: string;
+    /** Rendered by `Rich`, which uses each `href` as written: an English
+     *  link carries its own `/en` prefix. */
+    others: RichText;
   };
 
   invitation: {

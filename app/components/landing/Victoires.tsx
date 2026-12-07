@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
@@ -126,6 +127,41 @@ function Meta({ label, items }: { label: string; items: readonly string[] }) {
   );
 }
 
+/**
+ * The articles written about a case, on the last line of its record. Same
+ * register as `Stack :` — the case is the claim, the articles are where to
+ * check how it is built. Underlined, because in a grey mono line colour alone
+ * would not say which words are links; hover is the one colour shift.
+ */
+function Reads({
+  lang,
+  label,
+  reads,
+}: {
+  lang: Locale;
+  label: string;
+  reads?: readonly { label: string; href: string }[];
+}) {
+  if (!reads || reads.length === 0) return null;
+
+  return (
+    <p className="font-mono text-[0.75rem] leading-[1.8] text-muted">
+      <span className="text-ink2">{label}</span>{" "}
+      {reads.map((read, index) => (
+        <Fragment key={read.href}>
+          {index > 0 ? " · " : null}
+          <Link
+            href={localePath(lang, read.href)}
+            className="underline decoration-line underline-offset-[3px] transition-colors ease-epure hover:text-blue"
+          >
+            {read.label}
+          </Link>
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
 export default function Victoires({
   lang,
   victoires,
@@ -203,12 +239,17 @@ export default function Victoires({
                 label={victoires.integrationsLabel}
                 items={entry.integrations}
               />
+              <Reads
+                lang={lang}
+                label={victoires.readsLabel}
+                reads={entry.reads}
+              />
             </div>
           </li>
         ))}
       </ul>
       <p className="mt-7 max-w-[62ch] text-[0.9375rem] leading-[1.7] text-muted">
-        {victoires.others}
+        <Rich content={victoires.others} />
       </p>
     </Section>
   );

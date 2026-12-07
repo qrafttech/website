@@ -10,6 +10,11 @@ import embarqScreenshot from "@/public/images/embarq-screenshot.jpg";
 import brunoScreenshot from "@/public/images/bruno-screenshot.jpg";
 import chloeScreenshot from "@/public/images/chloe-screenshot.jpg";
 import santeScreenshot from "@/public/images/sante-screenshot.jpg";
+/* A 16:10 crop of the map in its article (`carte-prospection.jpg`, 2.56:1):
+   uncropped, the case page's 16:10 frame cut its layers panel in half. */
+import telaquaScreenshot from "@/public/images/telaqua-screenshot.jpg";
+/* Already 16:10: imported from its article's folder rather than copied. */
+import sig3dScreenshot from "@/content/blog/construire-un-prototype-sig-3d-pour-l-hybridation-urbaine-a-marseille/final-3-surelevation-ortho.jpg";
 
 export const clientScreenshots: Record<string, readonly StaticImageData[]> = {
   billi: [billi1, billi2],
@@ -19,6 +24,8 @@ export const clientScreenshots: Record<string, readonly StaticImageData[]> = {
   bruno: [brunoScreenshot],
   chloe: [chloeScreenshot],
   sante: [santeScreenshot],
+  telaqua: [telaquaScreenshot],
+  "sig-3d": [sig3dScreenshot],
 };
 
 /**

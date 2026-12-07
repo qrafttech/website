@@ -50,7 +50,7 @@ export default async function Home({ params }: HomeProps) {
           arsenal → invitation. See .claude/work/arc.md.
 
           CLIENT RULING: `victoires` moves up, directly under the offer. The
-          offer's four blocks are claims; the eight clients are the receipt, and
+          offer's four blocks are claims; the six cases are the receipt, and
           a reader who has just been told what we sell asks who bought it — not
           what we believe. `valeurs` keeps its slot in the argument, but it now
           reads as the terms of an engagement the proof has already earned.
