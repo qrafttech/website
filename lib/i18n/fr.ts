@@ -358,7 +358,7 @@ const blog = {
   cta: {
     eyebrow: "Travailler avec nous",
     title: "Envie que votre équipe travaille comme ça ?",
-    lead: "Nous aidons les équipes de dev à travailler avec des agents de code : l’environnement, le workflow, la revue. Trente minutes suffisent pour savoir si nous pouvons vous aider, et nous vous le dirons même quand la réponse est non.",
+    lead: "Nous aidons les équipes de dev à travailler avec des agents de code : l’environnement, le workflow, la revue. En 30 minutes, nous regardons comment travaille votre équipe, et vous repartez avec les deux ou trois chantiers par lesquels commencer.",
     book: { label: "Réserver 30 minutes", href: BOOKING_URL },
     write: {
       label: `Écrire à ${CONTACT_EMAIL}`,
