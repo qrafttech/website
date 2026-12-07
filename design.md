@@ -21,6 +21,8 @@ editorial
   the page. Vertical hairline divider between halves on desktop. Exception
   (fold E2, 2026-07-16): the `/` hero is a full-viewport `panel` with the
   chrome-less terminal stream as background and the crew as inline proof.
+  Exception (2026-12-07): the Réalisations section is a mosaic of cards, not a
+  diptych — see Per-page allowances.
 - Content pages (`/blog`, `/blog/[slug]`): **Long Document** — diptych page
   head (title left / lede right), then ruled ledger lists or prose at measure.
 - Case pages (`/realisations/[slug]`): locked to the client-proto layout —
@@ -123,15 +125,29 @@ inline mono link row above it. No link columns, no social icon row.
 - Marketing pages MAY use the terminal, portraits and documentary photographs,
   stack icons and client logos as proof panels. No new enrichment tiers without
   amending this file.
-- The Réalisations section (amended 2026-12-07): each case shows its product
-  screenshot as its proof panel, beside one headline and two or three figures,
-  each figure sourced on the case page or in its articles. A case with no
-  screenshot sets its first figure large on `ink`, over one square per unit
-  when it is a count, the pixels of the wordmark's Q. The stack, the
-  integrations and the articles stay on the case page, which lists the
-  articles with their covers.
+- The Réalisations section is a mosaic of cards (amended 2026-12-07), with
+  allowances the rest of the page does not have:
+  - **Cards.** One per case, three columns from `nav`, two from `sm`, one
+    below. Each card is a single link to its case page: the image, the theme
+    tags, the name, a one-sentence result and the stack icons. A hairline
+    frames the image and separates the stack; no card surface, no shadow.
+    Hover stays the ledger rows' one signal, the name turning blue and its
+    arrow stepping right.
+  - **Product screenshots as the proof**, the case's first screenshot cropped
+    to 16:10, where the rest of the page shows people and terminals. A case
+    whose product cannot be shown takes an image from its own articles,
+    with no client or personal data in it. The case page shows the same
+    image, so the card never promises one the page does not have.
+  - Theme tags name the offers of the Offres section (plus « Prototype »):
+    bordered paper chips over the image's top-left corner, never colour.
+    Stack icons keep their brand colours, as in the Arsenal and on case
+    pages: at 18px, in a row under a hairline, they are recognised by their
+    colour more than their shape.
+  - Why: a paragraph per case asked to be read, and nobody did. A card shows
+    what was built and invites the click; the detail is on the case page.
 - A client logo is a mark on the case it belongs to: greyscale, at label
-  height, subordinate to the prose and the stack lines it sits with. Never
+  height, subordinate to the prose and the stack lines it sits with. The home
+  page's cards carry no logo; the case page's hero does. Never
   sized or grouped so the marks read on their own — that is a wall, and the
   clause below still forbids it. A named case with no usable mark keeps the
   slot and says why.

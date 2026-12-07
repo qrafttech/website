@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import BlogCard from "@/app/components/BlogCard";
 import StackIcon from "@/app/components/StackIcon";
+import ThemeTags from "@/app/components/ThemeTags";
 import Wrap from "@/components/Wrap";
 import Eyebrow from "@/components/Eyebrow";
 import MonoLink from "@/components/MonoLink";
@@ -12,7 +13,7 @@ import { type Locale, localeHref, localePath } from "@/lib/i18n/config";
 import type { Client, Dictionary, StackItem } from "@/lib/i18n/types";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { clientLogos } from "@/lib/client-logos";
-import { clientScreenshots } from "@/lib/client-screenshots";
+import { screenshotsFor } from "@/lib/client-screenshots";
 
 const H1 =
   "font-display text-[clamp(2.125rem,4.8vw,4rem)] font-bold leading-[1.02]";
@@ -28,7 +29,13 @@ function StackRow({ item }: { item: StackItem }) {
   );
 }
 
-function ClientHero({ client }: { client: Client }) {
+function ClientHero({
+  client,
+  themes,
+}: {
+  client: Client;
+  themes: Dictionary["caseUi"]["themes"];
+}) {
   return (
     <section className="border-b border-line bg-sand">
       <Wrap>
@@ -46,6 +53,11 @@ function ClientHero({ client }: { client: Client }) {
             <p className="mt-5 max-w-[52ch] text-lg leading-[1.55] text-muted">
               {client.lede}
             </p>
+            <ThemeTags
+              themes={client.themes}
+              labels={themes}
+              className="mt-6"
+            />
             {client.ndaMention ? (
               <Eyebrow className="mt-8">{client.ndaMention}</Eyebrow>
             ) : null}
@@ -84,14 +96,16 @@ function ClientHero({ client }: { client: Client }) {
 }
 
 function ClientScreenshots({
+  lang,
   client,
   altTemplate,
 }: {
+  lang: Locale;
   client: Client;
   altTemplate: string;
 }) {
-  const images = clientScreenshots[client.slug];
-  if (!images || images.length === 0) return null;
+  const images = screenshotsFor(client.slug, lang);
+  if (images.length === 0) return null;
 
   const alt = altTemplate.replace("%s", client.name);
 
@@ -225,8 +239,12 @@ export default function ClientCase({
 
   return (
     <main>
-      <ClientHero client={client} />
-      <ClientScreenshots client={client} altTemplate={caseUi.screenshotAlt} />
+      <ClientHero client={client} themes={caseUi.themes} />
+      <ClientScreenshots
+        lang={lang}
+        client={client}
+        altTemplate={caseUi.screenshotAlt}
+      />
 
       <section className="py-16 nav:py-24">
         <Wrap>

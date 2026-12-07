@@ -1,148 +1,66 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 
-import Diptych from "@/components/Diptych";
-import Eyebrow from "@/components/Eyebrow";
-import MonoLink from "@/components/MonoLink";
+import StackIcon from "@/app/components/StackIcon";
+import ThemeTags from "@/app/components/ThemeTags";
 import Rich from "@/components/Rich";
 import Section from "@/components/Section";
 import SectionLead from "@/components/SectionLead";
 import SectionTitle from "@/components/SectionTitle";
 
-import { clientScreenshots } from "@/lib/client-screenshots";
+import { screenshotsFor } from "@/lib/client-screenshots";
 import { getClient } from "@/lib/i18n/dictionaries";
 import { type Locale, localePath } from "@/lib/i18n/config";
-import type { CaseFigure, Client, Dictionary } from "@/lib/i18n/types";
+import type { Client, Dictionary } from "@/lib/i18n/types";
+
+/** Icons on a card before the rest of the stack folds into `+N`: four fit
+ *  the narrowest column beside the count without wrapping. */
+const ICONS = 4;
 
 /**
- * A case says what it proves and shows it; the detail (stack, integrations,
- * the articles) is on its page. Joined to `clients` by slug, for the name, the
- * sector and the screenshot: a case whose client cannot be resolved is
- * dropped rather than shown without a name.
+ * One card per case: the image, the themes, the name, the result and the
+ * stack, all of it one link to the case page. Everything but the result comes
+ * from the client, so the card and the case page cannot disagree; a case
+ * whose client cannot be resolved is dropped rather than shown without a name.
  */
-function resolve<T extends { slug: string }>(
-  entries: readonly T[],
+function buildCases(
+  lang: Locale,
+  cases: Dictionary["victoires"]["cases"],
   clients: readonly Client[]
 ) {
-  return entries.flatMap((entry) => {
+  return cases.flatMap((entry) => {
     const client = getClient(clients, entry.slug);
     if (!client) return [];
+
+    const stack = client.stack ?? [];
+    const icons = stack.filter((item) => item.icon).slice(0, ICONS);
 
     return [
       {
         ...entry,
         name: client.name,
-        sector: client.sector,
-        image: clientScreenshots[entry.slug]?.[0] as
-          | StaticImageData
-          | undefined,
+        themes: client.themes,
+        image: screenshotsFor(entry.slug, lang)[0],
+        stack: stack.map((item) => item.label),
+        icons,
+        more: stack.length - icons.length,
       },
     ];
   });
-}
-
-/** The screenshot, a second way into the case page. Hidden from assistive
- *  technology: the headline beside it is the same link. */
-function Shot({
-  href,
-  image,
-  sizes,
-}: {
-  href: string;
-  image: StaticImageData;
-  sizes: string;
-}) {
-  return (
-    <Link
-      href={href}
-      tabIndex={-1}
-      aria-hidden="true"
-      className="relative block aspect-[16/10] overflow-hidden border border-line bg-tint"
-    >
-      <Image
-        src={image}
-        alt=""
-        fill
-        placeholder="blur"
-        sizes={sizes}
-        className="object-cover object-top"
-      />
-    </Link>
-  );
-}
-
-/**
- * The image of a case with no screenshot: its first figure, as large as the
- * frame allows, over one square per unit when the figure is a count. The
- * squares are the pixels of the Q in the wordmark.
- */
-function Count({ href, figure }: { href: string; figure: CaseFigure }) {
-  const count = /^\d+$/.test(figure.value) ? Number(figure.value) : 0;
-
-  return (
-    <Link
-      href={href}
-      tabIndex={-1}
-      aria-hidden="true"
-      className="flex aspect-[16/10] flex-col justify-between overflow-hidden bg-ink p-[clamp(1.25rem,3vw,2.5rem)] text-canvas"
-    >
-      {count > 0 && count <= 100 ? (
-        <span className="grid w-fit grid-cols-11 gap-[clamp(0.25rem,0.7vw,0.5rem)]">
-          {Array.from({ length: count }, (_, index) => (
-            <span
-              key={index}
-              className="block h-[clamp(0.625rem,1.5vw,1.125rem)] w-[clamp(0.625rem,1.5vw,1.125rem)] bg-canvas"
-            />
-          ))}
-        </span>
-      ) : (
-        <span />
-      )}
-      <span>
-        <span className="block font-display text-[clamp(4.5rem,12vw,9.5rem)] font-bold leading-[0.85] tracking-[-0.04em]">
-          {figure.value}
-        </span>
-        <span className="text-stream-dim mt-3 block font-mono text-xs uppercase tracking-[0.08em]">
-          {figure.label}
-        </span>
-      </span>
-    </Link>
-  );
-}
-
-/** Value first on screen, label first in the markup, as `<dl>` wants. */
-function Figures({ figures }: { figures: readonly CaseFigure[] }) {
-  return (
-    <dl className="mt-8 grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-4">
-      {figures.map((figure) => (
-        <div
-          key={figure.value}
-          className="col-span-2 grid items-baseline [grid-template-columns:subgrid]"
-        >
-          <dt className="col-start-2 row-start-1 text-[0.9375rem] leading-[1.45] text-muted">
-            {figure.label}
-          </dt>
-          <dd className="col-start-1 row-start-1 whitespace-nowrap font-display text-[clamp(1.75rem,2.6vw,2.375rem)] font-semibold leading-none tracking-[-0.03em]">
-            {figure.value}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
 }
 
 export default function Victoires({
   lang,
   victoires,
   clients,
+  caseUi,
 }: {
   lang: Locale;
   victoires: Dictionary["victoires"];
   clients: readonly Client[];
+  caseUi: Dictionary["caseUi"];
 }) {
-  const featured = resolve(victoires.featured, clients);
-  const more = resolve(victoires.more, clients);
-  const caseHref = (slug: string) => localePath(lang, `/realisations/${slug}`);
+  const cases = buildCases(lang, victoires.cases, clients);
 
   return (
     <Section id={victoires.id} band="sand">
@@ -151,92 +69,73 @@ export default function Victoires({
       </SectionTitle>
       <SectionLead>{victoires.lead}</SectionLead>
 
-      {/* One diptych per case, the image on alternate sides (design.md:19-21)
-          and first on a phone, where the image is what stops the scroll. */}
-      <ol className="mt-[clamp(3rem,8vh,5rem)] space-y-[clamp(4.5rem,11vh,7.5rem)]">
-        {featured.map((entry, index) => {
-          const href = caseHref(entry.slug);
-          // Without a screenshot, the first figure becomes the image and
-          // leaves the list beside it.
-          const figures = entry.image ? entry.figures : entry.figures.slice(1);
-
-          return (
-            <li key={entry.slug}>
-              <Diptych
-                side={index % 2 === 0 ? "right" : "left"}
-                emphasis="proof"
-                proofFirst
-                className="nav:items-center"
-                proof={
-                  entry.image ? (
-                    <Shot
-                      href={href}
-                      image={entry.image}
-                      sizes="(min-width: 900px) 58vw, 100vw"
-                    />
-                  ) : (
-                    <Count href={href} figure={entry.figures[0]} />
-                  )
-                }
-                text={
-                  <>
-                    <Eyebrow>
-                      {entry.name} · {entry.sector}
-                    </Eyebrow>
-                    <h3 className="mt-3 font-display text-[clamp(1.625rem,2.4vw,2.25rem)] font-semibold leading-[1.1]">
-                      <Link
-                        href={href}
-                        className="transition-colors ease-epure hover:text-blue"
-                      >
-                        {entry.headline}
-                      </Link>
-                    </h3>
-                    <Figures figures={figures} />
-                    <MonoLink
-                      href={href}
-                      className="group mt-8 inline-flex items-center gap-2 text-ink"
-                    >
-                      {victoires.caseLabel}
-                      <span
-                        aria-hidden="true"
-                        className="transition-transform ease-epure group-hover:translate-x-1"
-                      >
-                        →
-                      </span>
-                    </MonoLink>
-                  </>
-                }
-              />
-            </li>
-          );
-        })}
-      </ol>
-
-      <ul className="mt-[clamp(4.5rem,11vh,7.5rem)] grid gap-x-[clamp(1.5rem,3.2vw,3.25rem)] gap-y-12 border-t border-line pt-[clamp(2.5rem,6vh,4rem)] sm:grid-cols-2 nav:grid-cols-3">
-        {more.map((entry) => {
-          const href = caseHref(entry.slug);
-
-          return (
-            <li key={entry.slug}>
+      {/* All six at once: a carousel would hide five of them, and six fit
+          two rows. The whole card is the link — the name's link stretches
+          over it — and hover keeps the ledger rows' one signal, the name
+          turning blue and its arrow stepping right (design.md, hover). */}
+      <ul className="mt-[clamp(2.5rem,6vh,4rem)] grid gap-x-[clamp(1.5rem,3.2vw,3.25rem)] gap-y-14 sm:grid-cols-2 nav:grid-cols-3">
+        {cases.map((entry) => (
+          <li key={entry.slug} className="group relative flex flex-col">
+            <div className="relative aspect-[16/10] overflow-hidden border border-line bg-tint">
               {entry.image ? (
-                <Shot
-                  href={href}
-                  image={entry.image}
+                <Image
+                  src={entry.image}
+                  alt=""
+                  fill
+                  placeholder="blur"
                   sizes="(min-width: 900px) 30vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-top"
                 />
               ) : null}
-              <Eyebrow className="mt-5">{entry.name}</Eyebrow>
-              <h3 className="mt-2 font-display text-[1.25rem] font-semibold leading-[1.25]">
-                <Link
-                  href={href}
-                  className="transition-colors ease-epure hover:text-blue"
+              <ThemeTags
+                themes={entry.themes}
+                labels={caseUi.themes}
+                className="absolute left-3 top-3"
+              />
+            </div>
+
+            <h3 className="mt-5 font-display text-[1.375rem] font-semibold leading-tight">
+              <Link
+                href={localePath(lang, `/realisations/${entry.slug}`)}
+                className="transition-colors ease-epure before:absolute before:inset-0 before:content-[''] group-hover:text-blue"
+              >
+                {entry.name}
+                <span
+                  aria-hidden="true"
+                  className="ml-2.5 inline-block font-mono text-base text-muted transition-transform ease-epure group-hover:translate-x-1"
                 >
-                  {entry.headline}
-                </Link>
-              </h3>
-            </li>
-          );
-        })}
+                  →
+                </span>
+              </Link>
+            </h3>
+            <p className="mt-2 max-w-[40ch] text-[1.0625rem] leading-[1.5] text-ink2">
+              {entry.result}
+            </p>
+
+            <div className="mt-auto pt-5">
+              <p className="flex items-center gap-3.5 border-t border-hair pt-4 text-muted">
+                <span className="sr-only">
+                  {caseUi.stack} : {entry.stack.join(", ")}
+                </span>
+                {entry.icons.map((item) => (
+                  <StackIcon
+                    key={item.label}
+                    slug={item.icon}
+                    className="h-[1.125rem] w-[1.125rem]"
+                  />
+                ))}
+                {entry.more > 0 ? (
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-xs tracking-[0.04em]"
+                  >
+                    +{entry.more}
+                  </span>
+                ) : null}
+              </p>
+            </div>
+          </li>
+        ))}
       </ul>
 
       <p className="mt-14 max-w-[62ch] text-[0.9375rem] leading-[1.7] text-muted">

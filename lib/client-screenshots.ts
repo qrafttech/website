@@ -1,5 +1,7 @@
 import type { StaticImageData } from "next/image";
 
+import type { Locale } from "@/lib/i18n/config";
+
 import billi1 from "@/public/images/billi1.png";
 import billi2 from "@/public/images/billi2.png";
 import cevidentia1 from "@/public/images/cevidentia1.webp";
@@ -15,8 +17,17 @@ import santeScreenshot from "@/public/images/sante-screenshot.jpg";
 import telaquaScreenshot from "@/public/images/telaqua-screenshot.jpg";
 /* Already 16:10: imported from its article's folder rather than copied. */
 import chuttScreenshot from "@/content/blog/construire-un-prototype-sig-3d-pour-l-hybridation-urbaine-a-marseille/final-3-surelevation-ortho.jpg";
+/* Episto's product is not ours to show: the diagram of its Sentry article
+   (Sentry, Worker, Claude routine, GitHub workflow), trimmed and padded to
+   16:10, its title just low enough to clear the theme tags of its card.
+   Its labels are written, so each language has its own. */
+import epistoDiagramFr from "@/public/images/episto-diagram-fr.jpg";
+import epistoDiagramEn from "@/public/images/episto-diagram-en.jpg";
 
-export const clientScreenshots: Record<string, readonly StaticImageData[]> = {
+/** One image, or one per language when the image carries text. */
+type Screenshot = StaticImageData | Readonly<Record<Locale, StaticImageData>>;
+
+const clientScreenshots: Record<string, readonly Screenshot[]> = {
   billi: [billi1, billi2],
   cevidentia: [cevidentia1, cevidentia2, cevidentia3],
   easiware: [easiwareScreenshot],
@@ -26,7 +37,19 @@ export const clientScreenshots: Record<string, readonly StaticImageData[]> = {
   sante: [santeScreenshot],
   telaqua: [telaquaScreenshot],
   chutt: [chuttScreenshot],
+  episto: [{ fr: epistoDiagramFr, en: epistoDiagramEn }],
 };
+
+/** A case's screenshots, in `locale` where they differ by language. The first
+ *  one is the case's card on the home page. */
+export function screenshotsFor(
+  slug: string,
+  locale: Locale
+): StaticImageData[] {
+  return (clientScreenshots[slug] ?? []).map((image) =>
+    "src" in image ? image : image[locale]
+  );
+}
 
 /**
  * The image of a case study's link preview: a card with the Qraft lockup,

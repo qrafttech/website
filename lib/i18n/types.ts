@@ -92,10 +92,14 @@ export interface StackItem {
   icon?: StackIconSlug;
 }
 
-export interface CaseFigure {
-  value: string;
-  label: string;
-}
+/** The offers a case is filed under, as the Offres section names them, plus
+ *  `prototype`. Labels in `caseUi.themes`. */
+export type CaseTheme =
+  | "cto"
+  | "agents"
+  | "agenticTeams"
+  | "apps"
+  | "prototype";
 
 interface ClientPoints {
   title: string;
@@ -105,7 +109,7 @@ interface ClientPoints {
 export interface Client {
   /** Part of the URL (`/realisations/<slug>`) and the join key for
    *  `lib/client-logos.ts`, `lib/client-screenshots.ts` and
-   *  `victoires.featured[].slug` / `victoires.more[].slug`. **Identical across locales.** */
+   *  `victoires.cases[].slug`. **Identical across locales.** */
   slug: string;
   name: string;
   sector: string;
@@ -116,6 +120,8 @@ export interface Client {
   project: string;
   points?: ClientPoints;
   role: RichText;
+  /** Shown on the home page's card and at the top of the case page. */
+  themes?: readonly CaseTheme[];
   stack?: readonly StackItem[];
   integrations?: readonly string[];
   /** The articles that show how the case is built: blog slugs of this
@@ -231,23 +237,14 @@ export interface Dictionary {
     id: string;
     title: RichText;
     lead: string;
-    /** The link from a case to its page. */
-    caseLabel: string;
-    /** The cases that open the section, one diptych each: an image on one
-     *  side, the headline and its figures on the other. */
-    featured: readonly {
-      /** Must match a `clients[].slug`, or the case is dropped. */
+    /** The home page's cards, in order. Each takes its image, themes and
+     *  stack from its client; only the result is written here. */
+    cases: readonly {
+      /** Must match a `clients[].slug`, or the card is dropped. */
       slug: string;
-      /** One sentence: what the case proves. */
-      headline: string;
-      /** Two or three figures, each sourced in the case's page or articles.
-       *  A case with no screenshot shows its first figure as its image. */
-      figures: readonly CaseFigure[];
-    }[];
-    /** The cases after them, one image card each. */
-    more: readonly {
-      slug: string;
-      headline: string;
+      /** What the case achieved, in one short sentence, with a figure when
+       *  there is a sourced one. */
+      result: string;
     }[];
     /** Rendered by `Rich`, which uses each `href` as written: an English
      *  link carries its own `/en` prefix. */
@@ -318,6 +315,7 @@ export interface Dictionary {
     screenshotAlt: string;
     /** Heads the case's articles. */
     articles: string;
+    themes: Record<CaseTheme, string>;
   };
 
   clients: readonly Client[];

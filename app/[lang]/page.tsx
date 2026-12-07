@@ -66,7 +66,12 @@ export default async function Home({ params }: HomeProps) {
         <Ticker lang={lang} ticker={t.ticker} />
       </Suspense>
       <Offre offre={t.offre} />
-      <Victoires lang={lang} victoires={t.victoires} clients={t.clients} />
+      <Victoires
+        lang={lang}
+        victoires={t.victoires}
+        clients={t.clients}
+        caseUi={t.caseUi}
+      />
       <Valeurs valeurs={t.valeurs} />
       <Origine origine={t.origine} />
       <Arsenal arsenal={t.arsenal} />

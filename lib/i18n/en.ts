@@ -265,52 +265,30 @@ const victoires = {
     { text: "for real", accent: true },
   ] as RichText,
   lead: "AI agents in production, prototypes, platforms, and a page for each.",
-  caseLabel: "See the project",
-  featured: [
+  cases: [
     {
       slug: "episto",
-      headline: "AI agents in production, each one traced and evaluated.",
-      figures: [
-        { value: "44", label: "AI agents in production" },
-        { value: "18%", label: "of the AI cost came from the quality judge" },
-        {
-          value: "6 of 7",
-          label: "fix PRs merged, opened from a Sentry alert",
-        },
-      ],
+      result: "44 AI agents in production, every call traced.",
     },
     {
       slug: "telaqua",
-      headline: "The prospects on the map, before they call.",
-      figures: [
-        { value: "9,000", label: "fields measured month by month" },
-        { value: "8 min", label: "to find the growers in an area" },
-        { value: "$1", label: "at most per search" },
-      ],
+      result: "9,000 fields measured to find the prospects.",
     },
     {
       slug: "chutt",
-      headline: "A 3D map of Marseille, in a few days.",
-      figures: [
-        { value: "+10 m", label: "simulated on the clicked building" },
-        { value: "100%", label: "public data, IGN and Géorisques" },
-        { value: "0", label: "servers to run" },
-      ],
+      result: "A 3D map of Marseille, built in a few days.",
     },
-  ],
-  more: [
     {
       slug: "easiware",
-      headline:
-        "Tech leadership for a team of eight, without stopping delivery.",
+      result: "A team of 8 turned around, without stopping delivery.",
     },
     {
       slug: "cevidentia",
-      headline: "Glasses tried on online, the eye test guided by the optician.",
+      result: "Glasses tried on online, the eye test guided by the optician.",
     },
     {
       slug: "embarq",
-      headline:
+      result:
         "Umbrella employment, from contract to payslip, on web and mobile.",
     },
   ],
@@ -405,6 +383,7 @@ const clients: readonly Client[] = [
         text: ": we build the platform’s AI agents and the development team’s tooling, from Sentry alerts turned into fix PRs to tech OKRs tracked in PostHog.",
       },
     ],
+    themes: ["cto", "agents"],
     stack: [
       { label: "Ruby on Rails", icon: "rubyonrails" },
       { label: "Vue.js", icon: "vuedotjs" },
@@ -439,6 +418,7 @@ const clients: readonly Client[] = [
         text: ", starting from a workshop with the sales reps to see how they prospected.",
       },
     ],
+    themes: ["agents", "prototype"],
     stack: [
       { label: "MapLibre", icon: "maplibre" },
       { label: "Cloudflare Workers", icon: "cloudflareworkers" },
@@ -471,6 +451,7 @@ const clients: readonly Client[] = [
         text: ", before the spec, so the conversation with CHUTT could start from something concrete.",
       },
     ],
+    themes: ["prototype"],
     stack: [
       { label: "Next.js", icon: "nextdotjs" },
       { label: "MapLibre", icon: "maplibre" },
@@ -523,6 +504,7 @@ const clients: readonly Client[] = [
         text: " and keeps it moving in production, working with Spellbind on the UX and UI design.",
       },
     ],
+    themes: ["apps"],
     stack: [
       { label: "Rails API", icon: "rubyonrails" },
       { label: "Sidekiq", icon: "sidekiq" },
@@ -558,6 +540,7 @@ const clients: readonly Client[] = [
         text: ", interviews and technical tests included, and easiware brought the project back in house.",
       },
     ],
+    themes: ["cto"],
     stack: [
       { label: "NestJS", icon: "nestjs" },
       { label: "TypeScript", icon: "typescript" },
@@ -590,6 +573,7 @@ const clients: readonly Client[] = [
       { text: "every web and mobile application", strong: true },
       { text: "; UX and UI design by Spellbind." },
     ],
+    themes: ["apps"],
     stack: [
       { label: "Rails API", icon: "rubyonrails" },
       { label: "GraphQL", icon: "graphql" },
@@ -736,6 +720,13 @@ const caseUi = {
   ctaLabel: "Talk to the team",
   screenshotAlt: "Screenshot of the %s project",
   articles: "Further reading",
+  themes: {
+    cto: "Fractional CTO",
+    agents: "AI agents",
+    agenticTeams: "Agentic teams",
+    apps: "Applications",
+    prototype: "Prototype",
+  },
 } as const;
 
 /* --- The cowork ------------------------------------------------------------ */

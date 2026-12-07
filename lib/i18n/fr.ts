@@ -268,54 +268,31 @@ const victoires = {
     { text: "en vrai", accent: true },
   ] as RichText,
   lead: "Des agents IA en production, des prototypes, des plateformes, et une page pour chacun.",
-  caseLabel: "Voir le projet",
-  featured: [
+  cases: [
     {
       slug: "episto",
-      headline: "Des agents IA en production, chacun tracé et évalué.",
-      figures: [
-        { value: "44", label: "agents IA en production" },
-        { value: "18 %", label: "du coût IA venait du juge qualité" },
-        {
-          value: "6 sur 7",
-          label: "PR de fix mergées, ouvertes depuis une alerte Sentry",
-        },
-      ],
+      result: "44 agents IA en production, chaque appel tracé.",
     },
     {
       slug: "telaqua",
-      headline: "Les prospects sur la carte, avant qu’ils appellent.",
-      figures: [
-        { value: "9 000", label: "champs mesurés mois par mois" },
-        { value: "8 min", label: "pour trouver les exploitants d’une zone" },
-        { value: "1 $", label: "au plus par recherche" },
-      ],
+      result: "9 000 champs mesurés pour trouver les prospects.",
     },
     {
       slug: "chutt",
-      headline: "Une carte 3D de Marseille, en quelques jours.",
-      figures: [
-        { value: "+10 m", label: "simulés sur le bâtiment cliqué" },
-        { value: "100 %", label: "données publiques, IGN et Géorisques" },
-        { value: "0", label: "serveur à faire tourner" },
-      ],
+      result: "Une carte 3D de Marseille, construite en quelques jours.",
     },
-  ],
-  more: [
     {
       slug: "easiware",
-      headline:
-        "La direction technique d’une équipe de huit, sans arrêter de livrer.",
+      result: "Une équipe de 8 reprise en main, sans arrêter de livrer.",
     },
     {
       slug: "cevidentia",
-      headline:
+      result:
         "Des lunettes essayées en ligne, le test de vue guidé par l’opticien.",
     },
     {
       slug: "embarq",
-      headline:
-        "Le portage salarial, du contrat au salaire, sur web et mobile.",
+      result: "Le portage salarial, du contrat au salaire, sur web et mobile.",
     },
   ],
   others: [
@@ -409,6 +386,7 @@ const clients: readonly Client[] = [
         text: " d’Episto : nous construisons les agents IA de la plateforme et l’outillage de l’équipe de développement, des alertes Sentry transformées en PR de fix aux OKR tech suivis dans PostHog.",
       },
     ],
+    themes: ["cto", "agents"],
     stack: [
       { label: "Ruby on Rails", icon: "rubyonrails" },
       { label: "Vue.js", icon: "vuedotjs" },
@@ -443,6 +421,7 @@ const clients: readonly Client[] = [
         text: ", en partant d’un atelier avec les commerciaux pour voir comment ils prospectaient.",
       },
     ],
+    themes: ["agents", "prototype"],
     stack: [
       { label: "MapLibre", icon: "maplibre" },
       { label: "Cloudflare Workers", icon: "cloudflareworkers" },
@@ -475,6 +454,7 @@ const clients: readonly Client[] = [
         text: ", avant le cahier des charges, pour que la discussion avec CHUTT parte de quelque chose de concret.",
       },
     ],
+    themes: ["prototype"],
     stack: [
       { label: "Next.js", icon: "nextdotjs" },
       { label: "MapLibre", icon: "maplibre" },
@@ -527,6 +507,7 @@ const clients: readonly Client[] = [
         text: " et la fait évoluer en production, en collaboration avec Spellbind pour la conception UX/UI.",
       },
     ],
+    themes: ["apps"],
     stack: [
       { label: "Rails API", icon: "rubyonrails" },
       { label: "Sidekiq", icon: "sidekiq" },
@@ -562,6 +543,7 @@ const clients: readonly Client[] = [
         text: " — entretiens et tests techniques — et easiware a réinternalisé le projet.",
       },
     ],
+    themes: ["cto"],
     stack: [
       { label: "NestJS", icon: "nestjs" },
       { label: "TypeScript", icon: "typescript" },
@@ -594,6 +576,7 @@ const clients: readonly Client[] = [
       { text: "toutes les applications web et mobile", strong: true },
       { text: " ; conception UX/UI par Spellbind." },
     ],
+    themes: ["apps"],
     stack: [
       { label: "Rails API", icon: "rubyonrails" },
       { label: "GraphQL", icon: "graphql" },
@@ -740,6 +723,13 @@ const caseUi = {
   ctaLabel: "Échanger avec l’équipe",
   screenshotAlt: "Capture d’écran du projet %s",
   articles: "À lire",
+  themes: {
+    cto: "CTO à temps partagé",
+    agents: "Agents IA",
+    agenticTeams: "Équipes agentiques",
+    apps: "Applications",
+    prototype: "Prototype",
+  },
 } as const;
 
 /* --- Le cowork ------------------------------------------------------------ */
