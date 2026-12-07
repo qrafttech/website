@@ -357,9 +357,9 @@ const blog = {
   },
   cta: {
     eyebrow: "Travailler avec nous",
-    title: "Envie que votre équipe travaille comme ça ?",
-    lead: "Nous aidons les équipes de dev à travailler avec des agents de code : l’environnement, le workflow, la revue. En 30 minutes, nous regardons comment travaille votre équipe, et vous repartez avec les deux ou trois chantiers par lesquels commencer.",
-    book: { label: "Réserver 30 minutes", href: BOOKING_URL },
+    title: "Vous voulez la même chose chez vous ?",
+    lead: "Ce blog raconte ce que nous construisons, pour nos clients et pour nous : des applications, des agents IA, et des équipes de dev qui travaillent avec des agents de code. Racontez-nous où vous en êtes.",
+    book: { label: "30 minutes avec Nicolas", href: BOOKING_URL },
     write: {
       label: `Écrire à ${CONTACT_EMAIL}`,
       href: `mailto:${CONTACT_EMAIL}`,

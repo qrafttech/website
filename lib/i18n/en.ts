@@ -354,9 +354,9 @@ const blog = {
   },
   cta: {
     eyebrow: "Work with us",
-    title: "Want your team to work like this?",
-    lead: "We help dev teams work with coding agents: the setup, the workflow, the review. In 30 minutes, we look at how your team works, and you leave with the two or three things to start with.",
-    book: { label: "Book 30 minutes", href: BOOKING_URL },
+    title: "Want the same thing on your team?",
+    lead: "This blog is about what we build, for our clients and for ourselves: applications, AI agents, and dev teams that work with coding agents. Tell us where you are.",
+    book: { label: "30 minutes with Nicolas", href: BOOKING_URL },
     write: { label: `Email ${CONTACT_EMAIL}`, href: `mailto:${CONTACT_EMAIL}` },
   },
 } as const;
