@@ -1,7 +1,7 @@
 ---
 title: "Making my X likes searchable by my agents"
 slug: making-my-x-likes-searchable-by-my-agents
-date: 2026-12-10
+date: 2026-12-14
 author: "Nicolas Rouanne"
 cover: "cover.jpg"
 excerpt: "X is where I keep up with tech, and what I like or bookmark there turns into a knowledge base that's very hard to search. A small script on the official API, a cache in an R2 bucket, about $8 for 17 years of likes."

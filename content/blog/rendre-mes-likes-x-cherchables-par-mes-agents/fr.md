@@ -1,7 +1,7 @@
 ---
 title: "Rendre mes likes X cherchables par mes agents"
 slug: rendre-mes-likes-x-cherchables-par-mes-agents
-date: 2026-12-10
+date: 2026-12-14
 author: "Nicolas Rouanne"
 cover: "cover.jpg"
 excerpt: "Twitter, c'est mon outil de veille, et ce que j'y like ou mets en signet devient une base de connaissances où il est très difficile de chercher. Un petit script sur l'API officielle, un cache dans un bucket R2, environ 8 $ pour 17 ans de likes."
