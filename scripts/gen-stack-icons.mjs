@@ -40,12 +40,16 @@ const version = devDependencies["simple-icons"];
 const SLUGS = [
   /* Referenced by `clients[].stack[].icon` in the locale dictionaries. */
   "apollographql",
+  "claude",
   "cloudflare",
+  "cloudflareworkers",
   "expo",
   "fastapi",
   "flask",
+  "googleearthengine",
   "graphql",
   "jest",
+  "maplibre",
   "mui",
   "nestjs",
   "nextdotjs",
@@ -60,6 +64,7 @@ const SLUGS = [
   "tailwindcss",
   "typeorm",
   "typescript",
+  "vuedotjs",
   /* Referenced by `arsenal.groups[].items[].icon`. */
   "anthropic",
   "claudecode",

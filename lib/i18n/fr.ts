@@ -102,7 +102,7 @@ const offre = {
   title: [
     { text: "Des applications, des " },
     { text: "agents IA", accent: true },
-    { text: ", une direction technique." },
+    { text: ", des équipes agentiques." },
   ] as RichText,
   lead: [
     "L’IA a changé la donne, et ce n’est que le début : prototyper est devenu quasi gratuit, et écrire beaucoup de code ne coûte presque plus rien.",
@@ -119,7 +119,7 @@ const offre = {
       title: "Agents IA",
       body: [
         {
-          text: "Un agent LangGraph tourne chez Smartbox, et nous en construisons d’autres chez C’Evidentia et Episto. D’un référentiel de connaissances en Markdown, comme le décrit ",
+          text: "Un agent LangGraph tourne chez Smartbox, 44 agents tournent chez Episto, tracés et évalués, et nous en construisons d’autres chez C’Evidentia. D’un référentiel de connaissances en Markdown, comme le décrit ",
         },
         {
           text: "Karpathy",
@@ -131,14 +131,14 @@ const offre = {
       ] as RichText,
     },
     {
-      key: "direction",
-      title: "Direction technique",
-      body: "Quand l’équipe existe déjà mais que la vélocité s’effondre, nous prenons la direction technique le temps qu’il faut. Nous arbitrons l’architecture, tenons les revues et disons non aux chantiers qui n’aboutiront pas. Nous continuons à écrire du code pendant ce temps-là, sinon nous ne saurions plus de quoi nous parlons.",
+      key: "equipes",
+      title: "Équipes agentiques",
+      body: "Des agents qui livrent, une équipe qui garde la main. Nous équipons vos développeur.euse.s pour travailler avec des agents de code : l’environnement où ils tournent, les boucles de vérification, la relecture assistée, et les chiffres pour piloter. Nous commençons par un audit d’une semaine, puis un chantier par mois, au forfait, avec des résultats mesurables.",
     },
     {
-      key: "mentorat",
-      title: "Mentorat et revue de code",
-      body: "Vos développeur.euse.s nous font relire leur code, nous montons avec eux un workflow IA qui tient debout et nous restons joignables pour les décisions difficiles. Le rythme se décide avec vous, et il change souvent en cours de route.",
+      key: "cto",
+      title: "CTO à temps partagé",
+      body: "Monter, recruter et manager une équipe tech, ou la reprendre quand la vélocité s’effondre. Nous arbitrons l’architecture, tenons les revues et disons non aux chantiers qui n’aboutiront pas. Nous continuons à écrire du code pendant ce temps-là, sinon nous ne saurions plus de quoi nous parlons.",
     },
   ],
 } as const;
@@ -264,56 +264,50 @@ const origine = {
 const victoires = {
   id: "proof",
   title: [
-    { text: "Nos dernières " },
-    { text: "victoires", accent: true },
+    { text: "Ce que ça donne " },
+    { text: "en vrai", accent: true },
   ] as RichText,
-  lead: "Nous avons livré des applications dans l’optique, la santé, la fintech et le luxe, avec à chaque fois la même exigence : que ça tienne une fois que nous sommes partis.",
-  stackLabel: "Stack :",
-  integrationsLabel: "Intégrations :",
+  lead: "Des agents IA en production, des prototypes, des plateformes, et une page pour chacun.",
   cases: [
     {
+      slug: "episto",
+      result: "44 agents IA en production, chaque appel tracé.",
+    },
+    {
+      slug: "telaqua",
+      result: "9 000 champs mesurés pour trouver les prospects.",
+    },
+    {
+      slug: "chutt",
+      result: "Une carte 3D de Marseille, construite en quelques jours.",
+    },
+    {
       slug: "easiware",
-      what: "easiware-start, leur nouveau produit de service client, cherchait une direction technique.",
-      note: "L’équipe de huit personnes avait un problème de vélocité, de qualité et de séniorité. Nicolas et Alexis ont pris la direction technique et migré les micro-services vers un monolithe NestJS sans jamais arrêter de livrer, parce qu’à huit, un monolithe bien structuré suffisait. Après un an, Qraft a recruté son propre remplaçant, et easiware a réinternalisé le projet.",
+      result: "Une équipe de 8 reprise en main, sans arrêter de livrer.",
     },
     {
       slug: "cevidentia",
-      what: "Nous avons construit une plateforme d’essayage et de vente de lunettes en ligne, avec le backoffice qui va avec.",
-      note: "L’opticien guide l’écran du client via WebSockets pendant le test de vue, les devis se signent électroniquement et chaque enseigne a son thème sur son sous-domaine. Le tout tient sur une seule base de code, parce qu’une base par enseigne aurait voulu dire corriger chaque bug autant de fois qu’il y a d’enseignes. Nous la faisons évoluer en production.",
-    },
-    {
-      slug: "billi",
-      what: "Billi automatise l’administratif des agences qui gèrent des freelances.",
-      note: "Chaque mois, le compte rendu d’activité part en signature chez le client, et sa validation déclenche la facture. Derrière, grover et Puppeteer tournent dans un Chromium headless, orchestrés par des workers Sidekiq, parce que tout le monde facture le même jour et que des dizaines de PDF partent d’un coup.",
-    },
-    {
-      slug: "sante",
-      what: "Une application mobile organise le maintien à domicile des personnes âgées, et le projet est sous NDA.",
-      note: "Médecins, aides à domicile et familles voient chacun ce qui les concerne, au bon moment, depuis leur téléphone. Nous avons cadré le besoin avec les équipes métier avant d’écrire une ligne, parce qu’une tournée d’aide à domicile ne s’invente pas depuis un bureau. L’application tourne sur les deux stores.",
+      result:
+        "Des lunettes essayées en ligne, le test de vue guidé par l’opticien.",
     },
     {
       slug: "embarq",
-      what: "Embarq fait du portage salarial : onboarding des indépendants, missions, facturation et salaires passent par ses applications web et mobile.",
-      note: "Les admins pilotent les missions, la facturation et le versement des salaires ; les indépendants signent leurs contrats et remplissent leurs comptes rendus d’activité. Une seule API Rails, exposée en GraphQL, sert le web et l’application mobile, parce que des règles métier de cette densité ne doivent être écrites qu’une fois. L’app iOS et Android reprend tout le périmètre du web.",
-    },
-    {
-      slug: "bruno",
-      what: "Bruno épargne automatiquement pour ses utilisateurs : un moteur analyse les dépenses et met de côté ce qui peut l’être.",
-      note: "L’agrégation bancaire alimente le moteur d’analyse — Flask, NumPy, Pandas, à côté de l’API Rails — qui décide de chaque virement d’épargne, parce que mettre de côté ne doit jamais provoquer de découvert. Nous avons construit l’ensemble de bout en bout : l’API, le moteur, les apps web et mobile, un chatbot Facebook.",
-    },
-    {
-      slug: "chloe",
-      what: "Pour la maison Chloé, nous avons livré la landing événementielle d’un lancement de collection capsule, en sept langues.",
-      note: "Un lancement digital concentre un trafic international sur quelques jours, et la date ne se reporte pas. Une page Next.js et Tailwind CSS servie depuis AWS, sept langues, dimensionnée pour le pic plutôt que pour la moyenne — livrée pour le jour J.",
-    },
-    {
-      slug: "hellio",
-      what: "Hellio orchestre le financement de la rénovation énergétique, et nous renforçons son équipe de développement.",
-      note: "Derrière chaque prime CEE, tout un écosystème : les obligés qui financent, les artisans qui réalisent les travaux, les apporteurs d’affaires, et un pôle national qui contrôle la véracité des opérations. Nous travaillons en sprints avec l’équipe fullstack — NestJS, TypeScript, Docker — sur un système d’information intégré à Salesforce et HubSpot, et l’organisation évolue vers des squads avec notre arrivée.",
+      result: "Le portage salarial, du contrat au salaire, sur web et mobile.",
     },
   ],
-  others:
-    "Chez Episto, nous travaillons aujourd’hui avec l’équipe produit et technique d’une plateforme d’études qui recrute ses répondants sur les réseaux sociaux.",
+  others: [
+    { text: "Et chez nous d’abord : nos agents de code " },
+    {
+      text: "tournent sur un serveur",
+      href: "/blog/mes-agents-de-code-sur-un-vps-ovh-avec-un-seul-script-de-demarrage",
+    },
+    { text: ", " },
+    {
+      text: "pilotés par un méta-agent",
+      href: "/blog/un-meta-agent-pour-piloter-mes-agents-de-code",
+    },
+    { text: "." },
+  ] as RichText,
 } as const;
 
 /* --- L’invitation ----------------------------------------------------------- */
@@ -388,7 +382,86 @@ const clients: readonly Client[] = [
     role: [
       { text: "Qraft travaille avec " },
       { text: "l’équipe produit et technique", strong: true },
-      { text: " d’Episto." },
+      {
+        text: " d’Episto : nous construisons les agents IA de la plateforme et l’outillage de l’équipe de développement, des alertes Sentry transformées en PR de fix aux OKR tech suivis dans PostHog.",
+      },
+    ],
+    themes: ["cto", "agents"],
+    stack: [
+      { label: "Ruby on Rails", icon: "rubyonrails" },
+      { label: "Vue.js", icon: "vuedotjs" },
+      { label: "RubyLLM" },
+    ],
+    integrations: ["Langfuse", "Sentry", "PostHog"],
+    articles: [
+      "de-l-alerte-sentry-a-la-pr-de-fix-un-cloudflare-worker-une-routine-claude-et-un-workflow-github",
+      "observabilite-llm-ce-que-langfuse-voit-et-ce-qu-il-ne-voit-pas",
+      "suivre-les-okr-tech-d-une-equipe-dans-posthog-depuis-github-actions",
+    ],
+  },
+  {
+    slug: "telaqua",
+    name: "Telaqua",
+    sector: "Irrigation · CRM géospatialisé",
+    lede: "Une carte qui montre aux commerciaux les grandes exploitations irriguées qui ne sont pas encore clientes, au Sénégal et en Côte d’Ivoire.",
+    website: "telaqua.com",
+    project:
+      "Telaqua vend du matériel d’irrigation au Sénégal et en Côte d’Ivoire. Ses commerciaux repéraient les grandes exploitations à l’œil, sur une vue satellite, un champ à la fois. La carte reprend ces gestes : sur un fond Sentinel-2, les champs sont détourés par un modèle open source, l’irrigation est déduite de la végétation et de l’évapotranspiration, et le tout est croisé avec la base clients, les transactions foncières, OpenStreetMap et Google Places. Un agent cherche ensuite les exploitants d’une zone, avec leurs contacts, leurs cultures et leurs signaux d’achat.",
+    points: {
+      title: "Les points techniques clés",
+      items: [
+        "9 000 champs mesurés mois par mois, sur deux zones d’étude au Sénégal et en Côte d’Ivoire",
+        "Une recherche d’exploitants en 8 minutes et pour 1 $ au plus, chaque fait avec sa source",
+      ],
+    },
+    role: [
+      { text: "Qraft a construit " },
+      { text: "le prototype de la carte", strong: true },
+      {
+        text: ", en partant d’un atelier avec les commerciaux pour voir comment ils prospectaient.",
+      },
+    ],
+    themes: ["agents", "prototype"],
+    stack: [
+      { label: "MapLibre", icon: "maplibre" },
+      { label: "Cloudflare Workers", icon: "cloudflareworkers" },
+      { label: "Google Earth Engine", icon: "googleearthengine" },
+      { label: "Claude", icon: "claude" },
+    ],
+    integrations: [
+      "Sentinel-2",
+      "OpenStreetMap",
+      "Google Places",
+      "Land Matrix",
+    ],
+    articles: [
+      "une-carte-pour-aider-des-commerciaux-a-trouver-les-champs-irrigues",
+      "dessiner-chaque-champ-d-une-carte-avec-un-modele-ia",
+    ],
+  },
+  {
+    slug: "chutt",
+    name: "CHUTT",
+    sector: "Urbanisme et logement · Prototype SIG 3D",
+    lede: "Une carte 3D de Marseille, construite en quelques jours à partir des données publiques, pour repérer les bâtiments bas sur lesquels CHUTT pourrait créer des logements.",
+    website: "chutt.qraft.workers.dev",
+    project:
+      "CHUTT veut surélever des bâtiments bas existants, comme les zones commerciales et les supermarchés, pour y créer des logements : c’est ce qu’elle appelle l’Hybridation Urbaine. Il lui fallait un outil SIG qui aille au-delà de la carte et qualifie les bâtiments qui peuvent accueillir des étages sur leur toiture. Plutôt que de partir d’un cahier des charges, nous avons construit en quelques jours un prototype qui tourne. On clique sur un bâtiment de Marseille, on simule une surélévation, et les zones inondables s’affichent par-dessus. Tout vient des données publiques, IGN BD TOPO, Géorisques et Géoplateforme, sans serveur, et chaque chiffre à l’écran a sa source.",
+    role: [
+      { text: "Qraft a construit le prototype " },
+      { text: "en quelques jours", strong: true },
+      {
+        text: ", avant le cahier des charges, pour que la discussion avec CHUTT parte de quelque chose de concret.",
+      },
+    ],
+    themes: ["prototype"],
+    stack: [
+      { label: "Next.js", icon: "nextdotjs" },
+      { label: "MapLibre", icon: "maplibre" },
+    ],
+    integrations: ["IGN BD TOPO", "Géorisques", "Géoplateforme"],
+    articles: [
+      "construire-un-prototype-sig-3d-pour-l-hybridation-urbaine-a-marseille",
     ],
   },
   {
@@ -434,6 +507,7 @@ const clients: readonly Client[] = [
         text: " et la fait évoluer en production, en collaboration avec Spellbind pour la conception UX/UI.",
       },
     ],
+    themes: ["apps"],
     stack: [
       { label: "Rails API", icon: "rubyonrails" },
       { label: "Sidekiq", icon: "sidekiq" },
@@ -469,6 +543,7 @@ const clients: readonly Client[] = [
         text: " — entretiens et tests techniques — et easiware a réinternalisé le projet.",
       },
     ],
+    themes: ["cto"],
     stack: [
       { label: "NestJS", icon: "nestjs" },
       { label: "TypeScript", icon: "typescript" },
@@ -501,6 +576,7 @@ const clients: readonly Client[] = [
       { text: "toutes les applications web et mobile", strong: true },
       { text: " ; conception UX/UI par Spellbind." },
     ],
+    themes: ["apps"],
     stack: [
       { label: "Rails API", icon: "rubyonrails" },
       { label: "GraphQL", icon: "graphql" },
@@ -517,6 +593,7 @@ const clients: readonly Client[] = [
       { label: "AWS S3", icon: "amazonwebservices" },
     ],
     integrations: ["DocuSign", "Sendgrid", "Upflow", "HubSpot"],
+    articles: ["pourquoi-nous-avons-construit-notre-propre-api-html-to-pdf"],
   },
   {
     slug: "billi",
@@ -645,6 +722,14 @@ const caseUi = {
   ctaTitle: "Un produit à livrer ?",
   ctaLabel: "Échanger avec l’équipe",
   screenshotAlt: "Capture d’écran du projet %s",
+  articles: "À lire",
+  themes: {
+    cto: "CTO à temps partagé",
+    agents: "Agents IA",
+    agenticTeams: "Équipes agentiques",
+    apps: "Applications",
+    prototype: "Prototype",
+  },
 } as const;
 
 /* --- Le cowork ------------------------------------------------------------ */
