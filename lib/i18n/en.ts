@@ -355,7 +355,7 @@ const blog = {
   cta: {
     eyebrow: "Work with us",
     title: "Want the same thing on your team?",
-    lead: "We help dev teams work with coding agents: the environment, the workflow, code review, tests. In 30 minutes, we look at how you work and find where you can improve. You put it in place yourselves, or you hand it over to us.",
+    lead: "We help dev teams work with coding agents: the tools, the agents, the process, performance and tests. In 30 minutes, we look at how you work and find where you can improve. You put it in place yourselves, or you hand it over to us.",
     book: { label: "30 minutes with Nicolas", href: BOOKING_URL },
     write: { label: `Email ${CONTACT_EMAIL}`, href: `mailto:${CONTACT_EMAIL}` },
   },
