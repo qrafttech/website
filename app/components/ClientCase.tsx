@@ -1,16 +1,19 @@
 import Image from "next/image";
 
+import BlogCard from "@/app/components/BlogCard";
 import StackIcon from "@/app/components/StackIcon";
+import ThemeTags from "@/app/components/ThemeTags";
 import Wrap from "@/components/Wrap";
 import Eyebrow from "@/components/Eyebrow";
 import MonoLink from "@/components/MonoLink";
 import CtaLink from "@/components/CtaLink";
 import Rich from "@/components/Rich";
-import { type Locale, localeHref } from "@/lib/i18n/config";
+import type { ArticleMeta } from "@/lib/blog";
+import { type Locale, localeHref, localePath } from "@/lib/i18n/config";
 import type { Client, Dictionary, StackItem } from "@/lib/i18n/types";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { clientLogos } from "@/lib/client-logos";
-import { clientScreenshots } from "@/lib/client-screenshots";
+import { screenshotsFor } from "@/lib/client-screenshots";
 
 const H1 =
   "font-display text-[clamp(2.125rem,4.8vw,4rem)] font-bold leading-[1.02]";
@@ -26,7 +29,13 @@ function StackRow({ item }: { item: StackItem }) {
   );
 }
 
-function ClientHero({ client }: { client: Client }) {
+function ClientHero({
+  client,
+  themes,
+}: {
+  client: Client;
+  themes: Dictionary["caseUi"]["themes"];
+}) {
   return (
     <section className="border-b border-line bg-sand">
       <Wrap>
@@ -44,6 +53,11 @@ function ClientHero({ client }: { client: Client }) {
             <p className="mt-5 max-w-[52ch] text-lg leading-[1.55] text-muted">
               {client.lede}
             </p>
+            <ThemeTags
+              themes={client.themes}
+              labels={themes}
+              className="mt-6"
+            />
             {client.ndaMention ? (
               <Eyebrow className="mt-8">{client.ndaMention}</Eyebrow>
             ) : null}
@@ -82,14 +96,16 @@ function ClientHero({ client }: { client: Client }) {
 }
 
 function ClientScreenshots({
+  lang,
   client,
   altTemplate,
 }: {
+  lang: Locale;
   client: Client;
   altTemplate: string;
 }) {
-  const images = clientScreenshots[client.slug];
-  if (!images || images.length === 0) return null;
+  const images = screenshotsFor(client.slug, lang);
+  if (images.length === 0) return null;
 
   const alt = altTemplate.replace("%s", client.name);
 
@@ -170,21 +186,65 @@ function ClientAside({
   );
 }
 
+/**
+ * The articles written about the case, as the blog lists them: each one with
+ * its cover, so the case page ends on how it is built.
+ */
+function ClientArticles({
+  lang,
+  title,
+  articles,
+  status,
+}: {
+  lang: Locale;
+  title: string;
+  articles: readonly ArticleMeta[];
+  status: Dictionary["blog"]["status"];
+}) {
+  if (articles.length === 0) return null;
+
+  return (
+    <section className="border-t border-line py-16 nav:py-24">
+      <Wrap>
+        <h2 className={H2}>{title}</h2>
+        <div className="mt-6 border-t border-hair">
+          {articles.map((article) => (
+            <BlogCard
+              key={article.slug}
+              article={article}
+              href={localePath(lang, `/blog/${article.slug}`)}
+              status={status}
+            />
+          ))}
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
 export default function ClientCase({
   lang,
   client,
   caseUi,
+  articles,
+  status,
 }: {
   lang: Locale;
   client: Client;
   caseUi: Dictionary["caseUi"];
+  articles: readonly ArticleMeta[];
+  status: Dictionary["blog"]["status"];
 }) {
   const hasAside = Boolean(client.stack || client.integrations);
 
   return (
     <main>
-      <ClientHero client={client} />
-      <ClientScreenshots client={client} altTemplate={caseUi.screenshotAlt} />
+      <ClientHero client={client} themes={caseUi.themes} />
+      <ClientScreenshots
+        lang={lang}
+        client={client}
+        altTemplate={caseUi.screenshotAlt}
+      />
 
       <section className="py-16 nav:py-24">
         <Wrap>
@@ -230,6 +290,13 @@ export default function ClientCase({
           </div>
         </Wrap>
       </section>
+
+      <ClientArticles
+        lang={lang}
+        title={caseUi.articles}
+        articles={articles}
+        status={status}
+      />
 
       <section className="border-t border-line bg-band">
         <Wrap className="flex flex-col gap-6 py-16 nav:flex-row nav:items-center nav:justify-between nav:py-20">

@@ -92,6 +92,15 @@ export interface StackItem {
   icon?: StackIconSlug;
 }
 
+/** The offers a case is filed under, as the Offres section names them, plus
+ *  `prototype`. Labels in `caseUi.themes`. */
+export type CaseTheme =
+  | "cto"
+  | "agents"
+  | "agenticTeams"
+  | "apps"
+  | "prototype";
+
 interface ClientPoints {
   title: string;
   items: readonly string[];
@@ -111,8 +120,14 @@ export interface Client {
   project: string;
   points?: ClientPoints;
   role: RichText;
+  /** Shown on the home page's card and at the top of the case page. */
+  themes?: readonly CaseTheme[];
   stack?: readonly StackItem[];
   integrations?: readonly string[];
+  /** The articles that show how the case is built: blog slugs of this
+   *  locale (they differ per language), listed with their covers at the
+   *  bottom of the case page. */
+  articles?: readonly string[];
 }
 
 /* --- Cowork --------------------------------------------------------------- */
@@ -222,15 +237,18 @@ export interface Dictionary {
     id: string;
     title: RichText;
     lead: string;
-    stackLabel: string;
-    integrationsLabel: string;
+    /** The home page's cards, in order. Each takes its image, themes and
+     *  stack from its client; only the result is written here. */
     cases: readonly {
-      /** Must match a `clients[].slug`, or the case is dropped. */
+      /** Must match a `clients[].slug`, or the card is dropped. */
       slug: string;
-      what: string;
-      note: string;
+      /** What the case achieved, in one short sentence, with a figure when
+       *  there is a sourced one. */
+      result: string;
     }[];
-    others: string;
+    /** Rendered by `Rich`, which uses each `href` as written: an English
+     *  link carries its own `/en` prefix. */
+    others: RichText;
   };
 
   invitation: {
@@ -295,6 +313,9 @@ export interface Dictionary {
     ctaLabel: string;
     /** `alt` for a project screenshot; `%s` is replaced by the client name. */
     screenshotAlt: string;
+    /** Heads the case's articles. */
+    articles: string;
+    themes: Record<CaseTheme, string>;
   };
 
   clients: readonly Client[];

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import ClientCase from "@/app/components/ClientCase";
+import { fetchArticleBySlug } from "@/lib/blog";
 import { clientSocialImages } from "@/lib/client-screenshots";
 import { isLocale } from "@/lib/i18n/config";
 import { getClient, getDictionary } from "@/lib/i18n/dictionaries";
@@ -51,5 +52,23 @@ export default async function ClientPage({ params }: ClientPageProps) {
 
   if (!client) notFound();
 
-  return <ClientCase lang={lang} client={client} caseUi={t.caseUi} />;
+  // An article not listed in this environment (a draft, in production) is
+  // left out rather than linked to a 404.
+  const articles = (
+    await Promise.all(
+      (client.articles ?? []).map((article) =>
+        fetchArticleBySlug(lang, article)
+      )
+    )
+  ).filter((article) => article !== null);
+
+  return (
+    <ClientCase
+      lang={lang}
+      client={client}
+      caseUi={t.caseUi}
+      articles={articles}
+      status={t.blog.status}
+    />
+  );
 }
