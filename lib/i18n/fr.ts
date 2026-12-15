@@ -53,13 +53,28 @@ const langSwitcher = {
 /* --- Le hero --------------------------------------------------------------- */
 
 const hero = {
-  titleLine1: "Construisons ensemble",
+  titleLine1: "Des applications",
   titleLine2: [
-    { text: "des applications qui " },
-    { text: "durent", accent: true },
-    { text: " dans le temps." },
+    { text: "que vous ferez encore tourner dans " },
+    { text: "trois ans", accent: true },
+    { text: "." },
   ] as RichText,
-  lead: "Nous sommes une équipe de développeur.euse.s à Marseille. Applications web et mobile, API, agents IA : depuis 2020, nous livrons du code robuste, stable, pensé pour durer.",
+  lead: "Qraft aide les entreprises à passer du prototype à une application, ou à un agent IA, qui tient en production. Le code vous appartient.",
+  clients: [
+    { text: "Parmi nos clients : " },
+    { text: "easiware", href: "/realisations/easiware" },
+    { text: ", " },
+    { text: "C’Evidentia", href: "/realisations/cevidentia" },
+    { text: ", " },
+    { text: "Episto", href: "/realisations/episto" },
+    { text: ", " },
+    { text: "Embarq", href: "/realisations/embarq" },
+    { text: ", " },
+    { text: "Hellio", href: "/realisations/hellio" },
+    { text: " et " },
+    { text: "Chloé", href: "/realisations/chloe" },
+    { text: "." },
+  ] as RichText,
   cta: { label: "Voir nos réalisations", href: "#proof" },
   team: [
     {
@@ -110,6 +125,11 @@ const offre = {
   ],
   blocks: [
     {
+      key: "mentorat",
+      title: "Vos devs et les agents de code",
+      body: "Vos développeur.euse.s nous font relire leur code, nous montons avec eux un workflow IA qui tient debout et nous restons joignables pour les décisions difficiles. Le rythme se décide avec vous, et il change souvent en cours de route.",
+    },
+    {
       key: "apps",
       title: "Applications web, mobile, API",
       body: "Nous écrivons des API en Rails, NestJS ou FastAPI, des interfaces en Next.js et des applications React Native publiées sur les deux stores. Nous choisissons la solution la plus adaptée au besoin et à votre équipe : des choix simples et efficaces, inspirés du Boring Engineering de Doctolib. Pas de micro-services quand un monolithe bien structuré suffit.",
@@ -134,11 +154,6 @@ const offre = {
       key: "direction",
       title: "Direction technique",
       body: "Quand l’équipe existe déjà mais que la vélocité s’effondre, nous prenons la direction technique le temps qu’il faut. Nous arbitrons l’architecture, tenons les revues et disons non aux chantiers qui n’aboutiront pas. Nous continuons à écrire du code pendant ce temps-là, sinon nous ne saurions plus de quoi nous parlons.",
-    },
-    {
-      key: "mentorat",
-      title: "Mentorat et revue de code",
-      body: "Vos développeur.euse.s nous font relire leur code, nous montons avec eux un workflow IA qui tient debout et nous restons joignables pour les décisions difficiles. Le rythme se décide avec vous, et il change souvent en cours de route.",
     },
   ],
 } as const;
@@ -380,15 +395,39 @@ const clients: readonly Client[] = [
   {
     slug: "episto",
     name: "Episto",
-    sector: "Études de marché · SaaS",
+    sector: "Études de marché · Agents IA et agents de code",
     lede: "Les études quali et quanti en quelques jours au lieu de plusieurs semaines, grâce au recrutement des répondants sur les réseaux sociaux.",
     website: "episto.fr",
-    project:
-      "Episto est une plateforme d’études de marché fondée en 2018 : conception, programmation, lancement et analyse d’études quantitatives et qualitatives sur une seule plateforme. Les répondants sont recrutés en mode conversationnel via les réseaux sociaux (social sampling), dans plus de 100 pays, et l’analyse est augmentée par l’IA. Plus de 400 clients — retail, beauté, agro-alimentaire, banque et assurance, luxe, instituts d’études —, 2 500 études et 1,2 million de répondants.",
-    role: [
-      { text: "Qraft travaille avec " },
-      { text: "l’équipe produit et technique", strong: true },
-      { text: " d’Episto." },
+    story: {
+      headline:
+        "Chez Episto, 44 agents IA tournent en production, et l’équipe code avec ses agents.",
+      facts: [
+        { label: "Offre", value: "Vos devs et les agents de code, agents IA" },
+        { label: "Durée", value: "Depuis 2025" },
+        {
+          label: "Équipe Qraft",
+          value: "Nicolas, dans l’équipe produit et technique",
+        },
+        {
+          label: "Résultat",
+          value: "44 agents IA en production, tracés et évalués",
+        },
+      ],
+      problem:
+        "Episto met de l’IA à chaque étape d’une étude, de la conception du questionnaire à l’analyse des réponses. Il fallait pouvoir changer de modèle ou de prompt sans casser ce qui marche, et l’équipe voulait aller plus vite avec les agents de code sans perdre en qualité.",
+      approach:
+        "Nicolas travaille dans l’équipe produit et technique, sur les agents IA, l’infra et la revue de code. Chaque appel LLM est tracé dans Langfuse, et les changements de modèle passent par des evals. Dans le monorepo, chaque agent de code a son worktree, avec sa base et son serveur, pour que plusieurs agents avancent en parallèle sur le même repo.",
+      ctaQuestion: "Votre équipe veut travailler avec des agents de code ?",
+    },
+    stack: [
+      { label: "Rails", icon: "rubyonrails" },
+      { label: "Vue.js" },
+      { label: "PostgreSQL", icon: "postgresql" },
+      { label: "Redis", icon: "redis" },
+      { label: "Sidekiq", icon: "sidekiq" },
+      { label: "Kubernetes (GKE)" },
+      { label: "Cloudflare", icon: "cloudflare" },
+      { label: "Langfuse", icon: "langfuse" },
     ],
   },
   {
@@ -417,23 +456,28 @@ const clients: readonly Client[] = [
     sector: "Optique · Plateforme web",
     lede: "L’essayage et la vente de lunettes en ligne, pour les mutuelles et les grandes entreprises.",
     website: "cevidentia.com",
-    project:
-      "C’Evidentia couvre tout le cycle de vente des montures, verres et produits d’optique : une application e-commerce avec essayage virtuel, signature électronique des devis, paiement du reste à charge et tests de vue dirigés en temps réel par un opticien — et un backoffice qui gère les rendez-vous, les commandes, les devis, les stocks et les expéditions.",
-    points: {
-      title: "Les points techniques clés",
-      items: [
-        "Marque blanche multi-tenant : un thème par sous-domaine, des parcours de commande spécifiques par client, une seule base de code",
-        "Tests optiques en temps réel : l’opticien guide l’écran du client via WebSockets",
-        "Responsive web, tablette et mobile, compatible avec l’essayage virtuel",
+    story: {
+      headline:
+        "Nous avons construit la plateforme de vente de lunettes en ligne de C’Evidentia, et chaque enseigne y a son site, sur une seule base de code.",
+      facts: [
+        { label: "Offre", value: "Application web, de bout en bout" },
+        {
+          label: "Équipe Qraft",
+          value: "Alexis en lead dev, avec Nicolas et Mehdi",
+        },
+        { label: "Design", value: "Spellbind" },
+        {
+          label: "Résultat",
+          value:
+            "La première marque blanche livrée en mars 2023, à la date prévue",
+        },
       ],
+      problem:
+        "C’Evidentia vend des lunettes en ligne, pour les mutuelles et les grandes entreprises. Il lui fallait tout le parcours d’un opticien sur le web, de l’essayage au test de vue, et pouvoir ouvrir le même service sous la marque d’un partenaire.",
+      approach:
+        "Nous avons développé la plateforme de bout en bout avec Spellbind pour le design, de l’essayage virtuel à la signature des devis et au paiement du reste à charge, avec le backoffice qui gère les rendez-vous, les commandes, les stocks et les expéditions. Pendant le test de vue, l’opticien guide l’écran du client en temps réel, via WebSockets. Chaque enseigne a son thème sur son sous-domaine, sur une seule base de code, parce qu’une base par enseigne aurait voulu dire corriger chaque bug autant de fois qu’il y a d’enseignes.",
+      ctaQuestion: "Une application à construire ?",
     },
-    role: [
-      { text: "Qraft développe la plateforme " },
-      { text: "de bout en bout", strong: true },
-      {
-        text: " et la fait évoluer en production, en collaboration avec Spellbind pour la conception UX/UI.",
-      },
-    ],
     stack: [
       { label: "Rails API", icon: "rubyonrails" },
       { label: "Sidekiq", icon: "sidekiq" },
@@ -453,22 +497,26 @@ const clients: readonly Client[] = [
     sector: "Service client · Direction technique",
     lede: "La direction technique d’easiware-start, le produit de service client omnicanal (chat, email, WhatsApp) pour PME et startups.",
     website: "easiware.com",
-    project:
-      "easiware cherchait de l’expertise technique pour construire easiware-start, son nouveau produit de service client. L’équipe de 8 personnes était confrontée à des soucis de vélocité, de qualité et de séniorité. Qraft a pris la direction technique en tant que Lead Developer : réorganisation de l’équipe et recrutement de personnes clés, simplification de la stack — migration des micro-services vers un monolithe NestJS —, ajout de tests unitaires et d’intégration (Jest) et de CI/CD (GitHub Actions).",
-    points: {
-      title: "Les points techniques clés",
-      items: [
-        "Réorganiser structurellement une équipe existante tout en la gardant motivée et alignée",
-        "Refactor et phase-out des micro-services vers un monolithe, sans arrêter de livrer des fonctionnalités",
+    story: {
+      headline:
+        "Nous avons repris la direction technique d’easiware-start, puis rendu le projet à l’équipe interne en un an.",
+      facts: [
+        { label: "Offre", value: "Direction technique" },
+        { label: "Durée", value: "Un an" },
+        { label: "Équipe Qraft", value: "Nicolas et Alexis" },
+        { label: "Équipe client", value: "8 designers et développeurs" },
+        {
+          label: "Résultat",
+          value:
+            "Le projet réinternalisé, avec un lead dev que nous avons recruté",
+        },
       ],
+      problem:
+        "easiware construisait easiware-start, son nouveau produit de service client (chat, email, WhatsApp) pour les PME et les startups. L’équipe de 8 designers et développeurs existait déjà, mais elle livrait lentement, avec des soucis de qualité et pas assez de séniorité.",
+      approach:
+        "Nicolas et Alexis ont pris la direction technique, recruté des personnes clés et réaffecté celles qui étaient en difficulté. Nous avons migré les micro-services vers un monolithe NestJS sans arrêter de livrer, parce qu’à 8, un monolithe bien structuré suffisait. Nous avons ajouté les tests et la CI/CD, puis, au bout d’un an, mené les entretiens et les tests techniques pour recruter notre remplaçant.",
+      ctaQuestion: "Votre équipe ralentit ?",
     },
-    role: [
-      { text: "Après un an, Qraft a " },
-      { text: "recruté son propre remplaçant", strong: true },
-      {
-        text: " — entretiens et tests techniques — et easiware a réinternalisé le projet.",
-      },
-    ],
     stack: [
       { label: "NestJS", icon: "nestjs" },
       { label: "TypeScript", icon: "typescript" },
@@ -642,8 +690,11 @@ const caseUi = {
   backToClients: "Toutes les réalisations",
   project: "Le projet",
   role: "Le rôle de Qraft",
+  problem: "Le problème",
+  approach: "Ce que nous avons fait",
+  facts: "Fiche du projet",
   ctaTitle: "Un produit à livrer ?",
-  ctaLabel: "Échanger avec l’équipe",
+  ctaLabel: "30 minutes avec Nicolas",
   screenshotAlt: "Capture d’écran du projet %s",
 } as const;
 

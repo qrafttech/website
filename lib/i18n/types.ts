@@ -97,7 +97,24 @@ interface ClientPoints {
   items: readonly string[];
 }
 
-export interface Client {
+/** One line of a case's fact sheet: « Durée · Un an ». */
+interface CaseFact {
+  label: string;
+  value: string;
+}
+
+/** A case told by its result: the title is the outcome, a fact sheet sits
+ *  beside the text, and the closing question is the case's own. Every fact
+ *  comes from our own records: a figure we cannot source stays out. */
+interface CaseStory {
+  headline: string;
+  facts: readonly CaseFact[];
+  problem: string;
+  approach: string;
+  ctaQuestion: string;
+}
+
+interface ClientBase {
   /** Part of the URL (`/realisations/<slug>`) and the join key for
    *  `lib/client-logos.ts`, `lib/client-screenshots.ts` and
    *  `victoires.cases[].slug`. **Identical across locales.** */
@@ -108,12 +125,23 @@ export interface Client {
   website?: string;
   anonymous?: boolean;
   ndaMention?: string;
-  project: string;
-  points?: ClientPoints;
-  role: RichText;
   stack?: readonly StackItem[];
   integrations?: readonly string[];
 }
+
+/** A case is either told by its result (`story`) or described as a project
+ *  (`project`, `points`, `role`), never both: the two would say the same
+ *  thing twice on one page. */
+export type Client = ClientBase &
+  (
+    | { story: CaseStory; project?: never; points?: never; role?: never }
+    | {
+        story?: never;
+        project: string;
+        points?: ClientPoints;
+        role: RichText;
+      }
+  );
 
 /* --- Cowork --------------------------------------------------------------- */
 
@@ -169,6 +197,8 @@ export interface Dictionary {
     titleLine1: string;
     titleLine2: RichText;
     lead: string;
+    /** One sentence naming the clients, each linked to its case. */
+    clients: RichText;
     cta: CtaCopy;
     team: readonly TeamMember[];
   };
@@ -291,6 +321,11 @@ export interface Dictionary {
     backToClients: string;
     project: string;
     role: string;
+    problem: string;
+    approach: string;
+    /** `aria-label` on a case's fact sheet. */
+    facts: string;
+    /** The closing question when the case has none of its own. */
     ctaTitle: string;
     ctaLabel: string;
     /** `alt` for a project screenshot; `%s` is replaced by the client name. */
