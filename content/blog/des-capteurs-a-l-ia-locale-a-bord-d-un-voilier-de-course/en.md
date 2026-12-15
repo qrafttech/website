@@ -1,11 +1,12 @@
 ---
 title: "From sensors to local AI, aboard a racing yacht"
 slug: from-sensors-to-local-ai-aboard-a-racing-yacht
-date: 2026-11-24
+date: 2027-01-04
 author: "Adrien"
+cover: "cover-en.jpg"
 tmba: true
 video: "https://media.qraft.tech/tmba/des-capteurs-a-l-ia-locale-a-bord-d-un-voilier-de-course-en.mp4"
-excerpt: "About forty readings a second, expert Windows software, a watch app written with Claude, and a GPU computer that transcribes the crew with no network."
+excerpt: "Sensors that give one reading a second, expert Windows software, a watch app written with Claude, and a GPU computer that transcribes the crew with no network."
 ---
 
 For three years, Adrien has been working on the systems of a racing yacht in the Mediterranean: 11 crew on board, a team of 25 people who take turns, 6 to 8 regattas a year, 50 to 60 days of sailing. The boat rarely goes out, so every outing counts for testing: at sea, nothing behaves the way it does at the dock.
@@ -32,7 +33,7 @@ And all of it has to work on a boat doing more than 20 knots, wet, slamming. Bel
 
 ## Valuable software, on Windows
 
-The 2024 setup, still in use last year, was an old Windows program with tiny buttons: with water on the tablet, it clicks everywhere. The navigator had taped notes around the screen.
+The 2024 setup, still in use in 2025, was an old Windows program with tiny buttons: with water on the tablet, it clicks everywhere. The navigator had taped notes around the screen.
 
 The same problem runs through the whole chain. Navigation, post-race analysis and sail-shape analysis each have their own Windows program, and their own file format. Each program adds its own layer of calculations on data that should be the same. After every outing, it took someone who knows the tools an hour to an hour and a half to extract the data: USB keys, dongle licenses.
 
@@ -106,4 +107,4 @@ Adrien ended on this: even with today's tools, building something useful in the 
 
 - **Why doesn't the navigator shelter inside?** There is nothing inside, it slams, and he has to see the race course and talk to the crew.
 - **Do the sensors share a protocol?** Yes, they are marinized sensors, all on the same NMEA 2000 bus, except one analog one.
-- **How is the racing going?** The boat won its championship this year. Thanks to training, not to the tech, according to the team: the tech is for the seasons to come.
+- **How is the racing going?** The boat won its championship in 2026. Thanks to training, not to the tech, according to the team: the tech is for the seasons to come.

@@ -1,11 +1,12 @@
 ---
 title: "Des capteurs à l'IA locale, à bord d'un voilier de course"
 slug: des-capteurs-a-l-ia-locale-a-bord-d-un-voilier-de-course
-date: 2026-11-24
+date: 2027-01-04
 author: "Adrien"
+cover: "cover-fr.jpg"
 tmba: true
 video: "https://media.qraft.tech/tmba/des-capteurs-a-l-ia-locale-a-bord-d-un-voilier-de-course-fr.mp4"
-excerpt: "Une quarantaine de mesures par seconde, des logiciels Windows d'experts, une app au poignet écrite avec Claude, et un ordinateur avec GPU qui transcrit l'équipage sans réseau."
+excerpt: "Des capteurs qui donnent une valeur par seconde, des logiciels Windows d'experts, une app au poignet écrite avec Claude, et un ordinateur avec GPU qui transcrit l'équipage sans réseau."
 ---
 
 Adrien travaille depuis trois ans sur les systèmes d'un voilier de course en Méditerranée : 11 équipiers à bord, une équipe de 25 personnes qui tourne, 6 à 8 régates par an, de 50 à 60 jours de navigation. Le bateau sort peu, donc chaque sortie compte pour tester : en mer, rien ne se passe comme à quai.
@@ -32,7 +33,7 @@ Et tout ça doit marcher sur un bateau qui avance à plus de 20 nœuds, mouillé
 
 ## Des logiciels précieux, sous Windows
 
-La version de 2024, encore utilisée l'an dernier, c'était un vieux logiciel Windows aux boutons minuscules : avec de l'eau sur la tablette, ça clique partout. Le navigateur avait scotché des notes autour de l'écran.
+La version de 2024, encore utilisée en 2025, c'était un vieux logiciel Windows aux boutons minuscules : avec de l'eau sur la tablette, ça clique partout. Le navigateur avait scotché des notes autour de l'écran.
 
 Le même problème revient sur toute la chaîne. La navigation, l'analyse après la course et l'analyse de la forme des voiles ont chacune leur logiciel Windows, et leur format de fichier. Chaque logiciel ajoute sa couche de calculs sur des données censées être les mêmes. Après chaque sortie, il fallait une heure, une heure et demie à quelqu'un qui connaît les outils pour extraire les données : clés USB, licences sur dongle.
 
@@ -62,7 +63,7 @@ Elle affiche la vitesse, la cible, le pourcentage de la polaire, et la moyenne d
 
 ## Dire si le bateau va vite
 
-L'app téléphone a un écran de performance et des écrans de manœuvre. C'est là que c'est difficile : il n'y a pas d'absolu. En régate, tous les bateaux sont différents, et chacun court avec un coefficient, comme un handicap au golf. On n'est pas classé à l'arrivée mais sur son temps corrigé. Sur une course de trois jours, il n'y a souvent aucun concurrent à côté pour se comparer, et l'écart se joue à 2 ou 5 % de vitesse.
+L'app téléphone a un écran de performance et des écrans de manœuvre. C'est là que c'est difficile : il n'y a pas d'absolu. En régate, tous les bateaux sont différents, et chacun court avec un coefficient, comme un handicap au golf. On n'est pas classé à l'arrivée mais sur son temps corrigé. Sur une course de trois jours, il n'y a souvent aucun concurrent à côté pour se comparer, et l'écart se joue entre 2 et 5 % de vitesse.
 
 La définition qui marche empiriquement pour l'instant : on prend tous les bords à la même allure et dans la même force de vent, par exemple autour de 10 nœuds, et on regarde si les 30 dernières secondes sont dans les 20 % les meilleurs de la journée.
 
@@ -106,4 +107,4 @@ Adrien a fini sur ça : même avec les outils d'aujourd'hui, faire quelque chose
 
 - **Pourquoi le navigateur ne se met pas à l'abri à l'intérieur ?** Il n'y a rien à l'intérieur, ça tape, et il doit voir le plan d'eau et parler à l'équipage.
 - **Les capteurs ont-ils un protocole commun ?** Oui, ce sont des capteurs marinisés, tous sur le même bus NMEA 2000, à part un analogique.
-- **Où en est la course ?** Le bateau a gagné son championnat cette année. Grâce aux entraînements, pas à la tech, d'après l'équipe : la tech, c'est pour les saisons suivantes.
+- **Où en est la course ?** Le bateau a gagné son championnat en 2026. Grâce aux entraînements, pas à la tech, d'après l'équipe : la tech, c'est pour les saisons suivantes.
