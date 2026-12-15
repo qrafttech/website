@@ -3,7 +3,8 @@ title: "Jev and OpenAI Decisions: good at deciding, not at classifying open answ
 slug: jev-and-openai-decisions-good-at-deciding-not-at-classifying-open-answers
 date: 2026-12-28
 cover: "cover-en.jpg"
-author: "Romain Dreidemy"
+author: "Romain"
+excerpt: "We tested Jev and OpenAI's Decisions API on coding the open answers of a market research study: fast, but less reliable and more expensive than GPT. On a single yes/no question, one of them is in production."
 ---
 
 In September, TypeSafe AI released [Jev](https://docs.typesafe.ai), a model that doesn't write text. You give it some context and a list of typed questions, and it answers all of them in one pass with calibrated probabilities. It claims 70 to 500 ms per call, $0.042 per million input tokens, and free output.
@@ -106,7 +107,7 @@ So we tried to get the secondary categories in two steps. The `choice` question 
 | 182 distinct answers · 15 categories | Same codes as prod GPT | F1 | Multi-category answers | Cost | Time |
 | --- | --- | --- | --- | --- | --- |
 | GPT, re-run | 80.8% | 90.5% | 67 in prod | $0.0027 | 34.4 s |
-| Decisions, one `choice` | 52% | 73% | 30 | $0.0057 | 1.4 s |
+| Decisions, one `choice` (rerun) | 52% | 73% | 30 | $0.0057 | 1.4 s |
 | Decisions, one `choice` then 3 yes/no (threshold 0.6) | 53% | 78% | 71 | $0.0153 | 2.2 s |
 
 The model finally assigns secondary categories, as many as GPT, and F1 gains 5 points. But exact agreement doesn't move: it adds as many wrong ones as right ones. Among the answers that differ, 20 have the wrong main category, 21 miss a category and 24 have an extra one. Even with perfect yes/no answers, it would cap at 74%, because the right secondary category isn't always in the top three. All of that for almost six times GPT's price.
@@ -155,7 +156,7 @@ class Ai::Agents::PiiQuestionDetection < Ai::Agents::Decision
 end
 ```
 
-The base's `call` goes through the same wrapper as every other LLM call, so each detection shows up in Langfuse with its cost and its user (the wrapper is described in [our article on LLM observability](https://qraft.tech/en/blog/llm-observability-what-langfuse-sees-and-what-it-doesn-t)).
+The base's `call` goes through the same wrapper as every other LLM call, so each detection shows up in Langfuse with its cost and its user (the wrapper is described in [our article on LLM observability](/en/blog/llm-observability-what-langfuse-sees-and-what-it-doesn-t)).
 
 The rules took longer than the model. An old card must not flip to PII on an unrelated save, in the middle of fieldwork, and a client going through our MCP server must be able to undo a detection. Hence:
 

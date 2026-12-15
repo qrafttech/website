@@ -3,7 +3,8 @@ title: "Jev et OpenAI Decisions : bons pour trancher, pas pour classer des répo
 slug: jev-et-openai-decisions-bons-pour-trancher-pas-pour-classer-des-reponses-ouvertes
 date: 2026-12-28
 cover: "cover-fr.jpg"
-author: "Romain Dreidemy"
+author: "Romain"
+excerpt: "On a testé Jev et l'API Decisions d'OpenAI pour coder les réponses ouvertes d'une étude de marché : rapides, mais moins fiables et plus chers que GPT. Sur une seule question oui/non, l'un des deux est en prod."
 ---
 
 En septembre, TypeSafe AI a sorti [Jev](https://docs.typesafe.ai), un modèle qui n'écrit pas de texte. On lui donne un contexte et une liste de questions typées, il répond à toutes en une seule passe, avec des probabilités calibrées. Il annonce 70 à 500 ms par appel, 0,042 $ le million de tokens en entrée, et une sortie gratuite.
@@ -106,7 +107,7 @@ On a donc essayé d'aller chercher les catégories secondaires en deux temps. La
 | 182 réponses distinctes · 15 catégories | Identique à GPT prod | F1 | Réponses multi-catégories | Coût | Temps |
 | --- | --- | --- | --- | --- | --- |
 | GPT, relancé | 80,8 % | 90,5 % | 67 en prod | 0,0027 $ | 34,4 s |
-| Decisions, une `choice` | 52 % | 73 % | 30 | 0,0057 $ | 1,4 s |
+| Decisions, une `choice` (relancé) | 52 % | 73 % | 30 | 0,0057 $ | 1,4 s |
 | Decisions, une `choice` puis 3 oui/non (seuil 0,6) | 53 % | 78 % | 71 | 0,0153 $ | 2,2 s |
 
 Le modèle attribue enfin des catégories secondaires, autant que GPT, et le F1 gagne 5 points. Mais l'accord exact ne bouge pas : il en ajoute autant de fausses qu'il en trouve de justes. Sur les réponses qui diffèrent, 20 ont une mauvaise catégorie principale, 21 ont une catégorie en moins et 24 une en trop. Même avec des oui/non parfaits, on plafonnerait à 74 %, parce que la bonne catégorie secondaire n'est pas toujours dans les trois premières. Le tout pour près de six fois le prix de GPT.
@@ -155,7 +156,7 @@ class Ai::Agents::PiiQuestionDetection < Ai::Agents::Decision
 end
 ```
 
-Le `call` de la base passe par le même wrapper que tous nos appels LLM : chaque détection arrive dans Langfuse avec son coût et son utilisateur (le wrapper est décrit dans [notre article sur l'observabilité LLM](https://qraft.tech/blog/observabilite-llm-ce-que-langfuse-voit-et-ce-qu-il-ne-voit-pas)).
+Le `call` de la base passe par le même wrapper que tous nos appels LLM : chaque détection arrive dans Langfuse avec son coût et son utilisateur (le wrapper est décrit dans [notre article sur l'observabilité LLM](/blog/observabilite-llm-ce-que-langfuse-voit-et-ce-qu-il-ne-voit-pas)).
 
 Les règles ont pris plus de temps que le modèle. Une ancienne carte ne doit pas passer en PII sur une sauvegarde sans rapport, en plein terrain, et un client qui passe par notre serveur MCP doit pouvoir annuler une détection. D'où :
 
