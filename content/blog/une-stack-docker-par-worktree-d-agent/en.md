@@ -1,6 +1,7 @@
 ---
-title: "One Docker stack per agent worktree: from 6 min 36 to 1 min 18"
+title: "One Docker stack per agent worktree"
 slug: one-docker-stack-per-agent-worktree
+date: 2026-12-31
 author: "Nicolas Rouanne"
 cover: "cover-en.jpg"
 excerpt: "Every agent task gets its own worktree and its own Docker stack. We measured why the setup was slow, and why three in parallel could not start at all."
@@ -8,13 +9,13 @@ excerpt: "Every agent task gets its own worktree and its own Docker stack. We me
 
 On a Rails app we work on, every task handed to an agent goes into its own worktree, and every worktree brings up its own Docker stack: Postgres, Redis, the API and Sidekiq, the Vite front end, a chat and an email editor in Node, nginx in front. The agent can run the app, the tests, look at the page it just changed, without stepping on the others.
 
-All of this runs on [one VM per developer](/en/blog/an-orca-host-for-every-developer-on-ovh-or-gcp-what-it-costs-and-what-changes): a VPS with 8 vCores and 24 GB of RAM, plus an extra 100 GB volume that holds both the worktrees and Docker's storage. And that disk decides everything: about 80 fsyncs per second, and ~250 files created per second when you ask a lot of it.
+All of this runs on [one VM per developer](/en/blog/an-orca-host-for-every-developer-on-ovh-or-gcp-what-it-costs-and-what-changes): a VPS with 8 vCores and 24 GB of RAM, plus an extra 100 GB volume that holds both the worktrees and Docker's storage. That disk limits everything, with about 80 fsyncs per second and ~250 files created per second when you ask a lot of it.
 
-A fresh worktree took 6 min 36 to be ready. Worse: when three agents started at the same time, none of them made it. We measured, fixed, measured again.
+A fresh worktree took 6 min 36 to be ready, and when three agents started at the same time, none of them made it. We measured why, then each fix.
 
 ## How we measured
 
-The repo's setup script runs `bin/worktree init && bin/worktree start --setup-db`: it generates the worktree's config (ports, compose project name), runs `docker compose up`, waits for Postgres and the API, then `rails db:create db:schema:load db:seed`. We timed it on a fresh worktree, each time from `main` with one or more fixes applied on top. The Docker images were already in the build cache in every case: we measure the startup, not the build.
+The repo's setup script runs `bin/worktree init && bin/worktree start --setup-db`: it generates the worktree's config (ports, compose project name), runs `docker compose up`, waits for Postgres and the API, then `rails db:create db:schema:load db:seed`. We timed it on a fresh worktree, each time from `main` with one or more fixes applied on top. These fixes aren't merged into the app's repo yet, we measured them on branches. The Docker images were already in the build cache in every case: we measure the startup, not the build.
 
 During each run, a loop read the disk counters every second (`/sys/block/sdb/stat`: bytes written, number of flushes), the memory waiting to be written (`Dirty` in `/proc/meminfo`) and the host's RAM, plus `docker stats` every four seconds for each container's memory.
 
@@ -36,7 +37,7 @@ volumes:
 
 The `./web:/app` bind mount hides the `node_modules` installed in the image, hence the anonymous `/app/node_modules` volume that makes it visible again. But Docker fills a new anonymous volume by copying the image's content: 567 MB, 51,000 files, for every new worktree. And `docker compose up` starts no container until all of them are created: Postgres waits for the `node_modules` copy before it starts.
 
-We now mount the sources and the config files one by one, and `node_modules` comes straight from the image:
+The fix mounts the sources and the config files one by one, and `node_modules` comes straight from the image:
 
 ```yaml
 volumes:
@@ -54,7 +55,7 @@ There are two downsides. Every new file at the root of `web/` has to be added to
 
 ### Postgres without fsync
 
-The Postgres of this compose file is only used locally and in worktrees. We run it without disk syncs:
+The Postgres of this compose file is only used locally and in worktrees. So it can run without disk syncs:
 
 ```yaml
 command: postgres -c fsync=off -c synchronous_commit=off -c full_page_writes=off

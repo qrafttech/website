@@ -1,6 +1,7 @@
 ---
-title: "Une stack Docker par worktree d'agent : de 6 min 36 à 1 min 18"
+title: "Une stack Docker par worktree d'agent"
 slug: une-stack-docker-par-worktree-d-agent
+date: 2026-12-31
 author: "Nicolas Rouanne"
 cover: "cover-fr.jpg"
 excerpt: "Chaque tâche d'agent a son worktree et sa stack Docker. On a mesuré pourquoi le setup était lent, et pourquoi trois en parallèle n'arrivaient pas à démarrer."
@@ -8,13 +9,13 @@ excerpt: "Chaque tâche d'agent a son worktree et sa stack Docker. On a mesuré 
 
 Sur une app Rails sur laquelle on travaille, chaque tâche confiée à un agent part dans son propre worktree, et chaque worktree monte sa propre stack Docker : Postgres, Redis, l'API et Sidekiq, le front Vite, un chat et un éditeur d'emails en Node, nginx devant. L'agent peut lancer l'app, les tests, regarder la page qu'il vient de modifier, sans marcher sur les autres.
 
-Tout ça tourne sur [une VM par dev](/blog/un-hote-orca-pour-chaque-dev-sur-ovh-ou-gcp-ce-que-ca-coute-et-ce-qui-change) : un VPS à 8 vCores et 24 Go de RAM, avec un volume additionnel de 100 Go qui porte à la fois les worktrees et le stockage de Docker. Et c'est ce disque qui décide de tout : environ 80 fsync par seconde, et ~250 fichiers créés par seconde quand on lui en demande beaucoup.
+Tout ça tourne sur [une VM par dev](/blog/un-hote-orca-pour-chaque-dev-sur-ovh-ou-gcp-ce-que-ca-coute-et-ce-qui-change) : un VPS à 8 vCores et 24 Go de RAM, avec un volume additionnel de 100 Go qui porte à la fois les worktrees et le stockage de Docker. C'est ce disque qui limite tout, avec environ 80 fsync par seconde et ~250 fichiers créés par seconde quand on lui en demande beaucoup.
 
-Un worktree neuf mettait 6 min 36 à être prêt. Pire : quand trois agents démarraient en même temps, aucun n'y arrivait. On a mesuré, corrigé, remesuré.
+Un worktree neuf mettait 6 min 36 à être prêt, et quand trois agents démarraient en même temps, aucun n'y arrivait. On a mesuré pourquoi, puis chaque correctif.
 
 ## Comment on a mesuré
 
-Le script de setup du repo fait `bin/worktree init && bin/worktree start --setup-db` : il génère la config du worktree (ports, nom du projet compose), lance `docker compose up`, attend Postgres et l'API, puis `rails db:create db:schema:load db:seed`. On l'a chronométré sur un worktree neuf, à chaque fois depuis `main` avec un ou plusieurs correctifs appliqués par-dessus. Les images Docker étaient déjà dans le cache de build dans tous les cas : on mesure le démarrage, pas le build.
+Le script de setup du repo fait `bin/worktree init && bin/worktree start --setup-db` : il génère la config du worktree (ports, nom du projet compose), lance `docker compose up`, attend Postgres et l'API, puis `rails db:create db:schema:load db:seed`. On l'a chronométré sur un worktree neuf, à chaque fois depuis `main` avec un ou plusieurs correctifs appliqués par-dessus. Ces correctifs ne sont pas encore mergés dans le repo de l'app, on les a mesurés sur des branches. Les images Docker étaient déjà dans le cache de build dans tous les cas : on mesure le démarrage, pas le build.
 
 Pendant chaque run, une boucle relevait toutes les secondes les compteurs du disque (`/sys/block/sdb/stat` : octets écrits, nombre de flushs), la mémoire en attente d'écriture (`Dirty` dans `/proc/meminfo`) et la RAM de l'hôte, et `docker stats` toutes les quatre secondes pour la mémoire de chaque conteneur.
 
@@ -36,7 +37,7 @@ volumes:
 
 Le bind mount `./web:/app` cache le `node_modules` installé dans l'image, d'où le volume anonyme `/app/node_modules` qui le rend visible. Mais un volume anonyme neuf, Docker le remplit en copiant le contenu de l'image : 567 Mo, 51 000 fichiers, à chaque nouveau worktree. Et `docker compose up` ne démarre aucun conteneur tant qu'ils ne sont pas tous créés : Postgres attend la copie de `node_modules` pour démarrer.
 
-On monte maintenant les sources et les fichiers de config un par un, et `node_modules` vient directement de l'image :
+La correction monte les sources et les fichiers de config un par un, et `node_modules` vient directement de l'image :
 
 ```yaml
 volumes:
@@ -54,7 +55,7 @@ Le conteneur web est créé 11 à 15 s après le lancement du setup, au lieu de 
 
 ### Postgres sans fsync
 
-Le Postgres de ce compose ne sert qu'en local et dans les worktrees. On le lance sans synchronisation disque :
+Le Postgres de ce compose ne sert qu'en local et dans les worktrees. On peut donc le lancer sans synchronisation disque :
 
 ```yaml
 command: postgres -c fsync=off -c synchronous_commit=off -c full_page_writes=off
