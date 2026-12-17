@@ -2,7 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 
 import Rich from "@/components/Rich";
 import CtaLink from "@/components/CtaLink";
-import { type Locale, localeHref } from "@/lib/i18n/config";
+import { type Locale, localeHref, localeLinks } from "@/lib/i18n/config";
 import type { Dictionary, TeamKey, TeamMember } from "@/lib/i18n/types";
 
 import nicolasImg from "@/public/images/nicolas.jpeg";
@@ -96,7 +96,7 @@ export default function Hero({
               side of 900px. Stacked, the headline owns the full measure and
               2.25rem is the smallest it should ever be. Split into halves it
               owns roughly 620px at 1440 and only ~370px at 900, so the floor
-              has to drop or « Construisons ensemble » wraps and the headline
+              has to drop or the first line wraps and the headline
               runs to five lines. The ceiling is set the same way: above
               3.25rem line one wraps at 1440 and the hero stops fitting 711. */}
           <h1 className="max-w-[19ch] text-[clamp(2.25rem,min(3.35vw,6.2svh),3.25rem)] font-bold leading-[1.0] tracking-[-0.035em] [text-wrap:balance] nav:text-[clamp(2rem,min(3.35vw,6.2svh),3.25rem)]">
@@ -113,6 +113,14 @@ export default function Hero({
             <CtaLink href={localeHref(lang, hero.cta.href)} size="lg">
               {hero.cta.label}
             </CtaLink>
+            {/* The clients, each name a door to its case: proof that the
+                promise above has been kept somewhere, one click away. */}
+            <p className="text-[0.875rem] leading-[1.6] text-muted [text-wrap:pretty]">
+              <Rich
+                content={localeLinks(lang, hero.clients)}
+                linkClassName="text-ink underline decoration-hair underline-offset-[0.2em] transition-colors ease-epure hover:decoration-blue"
+              />
+            </p>
           </div>
         </div>
 

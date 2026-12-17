@@ -53,13 +53,28 @@ const langSwitcher = {
 /* --- The hero -------------------------------------------------------------- */
 
 const hero = {
-  titleLine1: "Let’s build software",
+  titleLine1: "Applications you’ll",
   titleLine2: [
-    { text: "you’ll " },
-    { text: "still be running", accent: true },
-    { text: " in three years." },
+    { text: "still be running " },
+    { text: "three years", accent: true },
+    { text: " from now." },
   ] as RichText,
-  lead: "We’re a team of developers in Marseille. Web and mobile apps, APIs, AI agents: since 2020 we have been shipping code that is robust, stable and built to last.",
+  lead: "Qraft helps companies go from a prototype to an application, or an AI agent, that holds up in production. You own the code.",
+  clients: [
+    { text: "Some of our clients: " },
+    { text: "easiware", href: "/realisations/easiware" },
+    { text: ", " },
+    { text: "C’Evidentia", href: "/realisations/cevidentia" },
+    { text: ", " },
+    { text: "Episto", href: "/realisations/episto" },
+    { text: ", " },
+    { text: "Embarq", href: "/realisations/embarq" },
+    { text: ", " },
+    { text: "Hellio", href: "/realisations/hellio" },
+    { text: " and " },
+    { text: "Chloé", href: "/realisations/chloe" },
+    { text: "." },
+  ] as RichText,
   cta: { label: "See what we’ve built", href: "#proof" },
   team: [
     {
@@ -110,6 +125,11 @@ const offre = {
   ],
   blocks: [
     {
+      key: "mentorat",
+      title: "Your developers and coding agents",
+      body: "Your developers send us their code to read, we build them an AI workflow that holds up under real work, and we stay reachable for the hard calls. You set the rhythm with us, and it usually changes halfway through.",
+    },
+    {
       key: "apps",
       title: "Web apps, mobile, APIs",
       body: "We write APIs in Rails, NestJS or FastAPI, plus interfaces in Next.js and mobile apps in React Native that ship to both stores. We pick the solution that fits the need and your team: simple, effective choices, in the spirit of Doctolib’s Boring Engineering. No microservices when a well-structured monolith will do.",
@@ -134,11 +154,6 @@ const offre = {
       key: "direction",
       title: "Technical leadership",
       body: "When the team already exists but velocity has collapsed, we take over technical leadership for as long as it takes. We arbitrate the architecture, run the reviews and say no to the projects that will not land. We keep writing code while we do it, otherwise we would stop knowing what we are talking about.",
-    },
-    {
-      key: "mentorat",
-      title: "Mentoring and code review",
-      body: "Your developers send us their code to read, we build them an AI workflow that holds up under real work, and we stay reachable for the hard calls. You set the rhythm with us, and it usually changes halfway through.",
     },
   ],
 } as const;
@@ -374,15 +389,42 @@ const clients: readonly Client[] = [
   {
     slug: "episto",
     name: "Episto",
-    sector: "Market research · SaaS",
+    sector: "Market research · AI agents and coding agents",
     lede: "Qualitative and quantitative studies in days instead of weeks, because the respondents are recruited on social media.",
     website: "episto.fr",
-    project:
-      "Episto is a market research platform founded in 2018: designing, programming, launching and analysing quantitative and qualitative studies on a single platform. Respondents are recruited conversationally through social media (social sampling) across more than 100 countries, and AI does the first pass on the analysis. More than 400 clients across retail, beauty, food and drink, banking, insurance, luxury and the research institutes themselves. 2,500 studies and 1.2 million respondents.",
-    role: [
-      { text: "Qraft works with " },
-      { text: "Episto’s product and engineering team", strong: true },
-      { text: "." },
+    story: {
+      headline:
+        "At Episto, 44 AI agents run in production, and the team codes with its agents.",
+      facts: [
+        {
+          label: "Offer",
+          value: "Your developers and coding agents, AI agents",
+        },
+        { label: "Duration", value: "Since 2025" },
+        {
+          label: "Qraft team",
+          value: "Nicolas, inside the product and engineering team",
+        },
+        {
+          label: "Result",
+          value: "44 AI agents in production, traced and evaluated",
+        },
+      ],
+      problem:
+        "Episto puts AI into every step of a study, from designing the questionnaire to analysing the answers. It had to be able to change a model or a prompt without breaking what works, and the team wanted to move faster with coding agents without losing quality.",
+      approach:
+        "Nicolas works inside the product and engineering team, on the AI agents, the infrastructure and code review. Every LLM call is traced in Langfuse, and model changes go through evals. In the monorepo, each coding agent gets its own worktree, with its own database and server, so several agents can work in parallel on the same repo.",
+      ctaQuestion: "Does your team want to work with coding agents?",
+    },
+    stack: [
+      { label: "Rails", icon: "rubyonrails" },
+      { label: "Vue.js" },
+      { label: "PostgreSQL", icon: "postgresql" },
+      { label: "Redis", icon: "redis" },
+      { label: "Sidekiq", icon: "sidekiq" },
+      { label: "Kubernetes (GKE)" },
+      { label: "Cloudflare", icon: "cloudflare" },
+      { label: "Langfuse", icon: "langfuse" },
     ],
   },
   {
@@ -411,23 +453,28 @@ const clients: readonly Client[] = [
     sector: "Optics · Web platform",
     lede: "Trying on and buying glasses online, for health insurers and large employers.",
     website: "cevidentia.com",
-    project:
-      "C’Evidentia covers the whole sales cycle for frames, lenses and optical products: an e-commerce application with virtual try-on, electronic signature on quotes, payment of whatever the insurer does not cover, plus eye tests an optician drives in real time. There is also a back office for the appointments, the orders, the quotes, the stock and the shipping.",
-    points: {
-      title: "The hard parts",
-      items: [
-        "White-label multi-tenant: one theme per subdomain, order flows specific to each brand, a single codebase",
-        "Real-time eye tests: the optician drives the customer’s screen over WebSockets",
-        "Responsive on web, tablet and mobile, with virtual try-on supported throughout",
+    story: {
+      headline:
+        "We built C’Evidentia’s online eyewear platform, and each partner brand gets its own site from a single codebase.",
+      facts: [
+        { label: "Offer", value: "Web application, end to end" },
+        {
+          label: "Qraft team",
+          value: "Alexis as lead developer, with Nicolas and Mehdi",
+        },
+        { label: "Design", value: "Spellbind" },
+        {
+          label: "Result",
+          value:
+            "The first white-label brand shipped in March 2023, on the agreed date",
+        },
       ],
+      problem:
+        "C’Evidentia sells glasses online, for health insurers and large employers. It needed an optician’s whole journey on the web, from trying frames on to the eye test, and a way to open the same service under a partner’s brand.",
+      approach:
+        "We built the platform end to end with Spellbind on design, from virtual try-on to quote signing and payment of the out-of-pocket balance, with the back office that runs appointments, orders, stock and shipping. During the eye test, the optician drives the customer’s screen in real time over WebSockets. Each brand has its theme on its own subdomain, on a single codebase, because one codebase per brand would have meant fixing every bug as many times as there are brands.",
+      ctaQuestion: "Got an application to build?",
     },
-    role: [
-      { text: "Qraft builds the platform " },
-      { text: "end to end", strong: true },
-      {
-        text: " and keeps it moving in production, working with Spellbind on the UX and UI design.",
-      },
-    ],
     stack: [
       { label: "Rails API", icon: "rubyonrails" },
       { label: "Sidekiq", icon: "sidekiq" },
@@ -447,22 +494,26 @@ const clients: readonly Client[] = [
     sector: "Customer service · Technical leadership",
     lede: "Running the engineering on easiware-start, the omnichannel customer service product (chat, email, WhatsApp) for SMEs and startups.",
     website: "easiware.com",
-    project:
-      "easiware needed technical expertise to build easiware-start, its new customer service product. The team of 8 was struggling with velocity, quality and seniority, so Nicolas and Alexis took the engineering lead: reorganising the team, hiring the people it was missing, simplifying the stack by migrating the microservices to a NestJS monolith, then adding unit and integration tests (Jest) and CI/CD (GitHub Actions).",
-    points: {
-      title: "The hard parts",
-      items: [
-        "Restructuring an existing team while keeping it motivated and aligned",
-        "Refactoring and phasing out the microservices into a monolith, without ever stopping feature delivery",
+    story: {
+      headline:
+        "We took over technical leadership of easiware-start, then handed the project back to the in-house team within a year.",
+      facts: [
+        { label: "Offer", value: "Technical leadership" },
+        { label: "Duration", value: "One year" },
+        { label: "Qraft team", value: "Nicolas and Alexis" },
+        { label: "Client team", value: "8 designers and developers" },
+        {
+          label: "Result",
+          value:
+            "The project brought back in house, with a lead developer we recruited",
+        },
       ],
+      problem:
+        "easiware was building easiware-start, its new customer service product (chat, email, WhatsApp) for SMEs and startups. The team of 8 designers and developers was already in place, but it shipped slowly, with quality problems and not enough seniority.",
+      approach:
+        "Nicolas and Alexis took over technical leadership, hired key people and moved those who were struggling to other roles. We migrated the microservices to a NestJS monolith without stopping delivery, because at 8 people a well-structured monolith was enough. We added tests and CI/CD, then, after a year, ran the interviews and technical tests to hire our own replacement.",
+      ctaQuestion: "Is your team slowing down?",
     },
-    role: [
-      { text: "After a year, Qraft " },
-      { text: "hired its own replacement", strong: true },
-      {
-        text: ", interviews and technical tests included, and easiware brought the project back in house.",
-      },
-    ],
     stack: [
       { label: "NestJS", icon: "nestjs" },
       { label: "TypeScript", icon: "typescript" },
@@ -636,8 +687,11 @@ const caseUi = {
   backToClients: "All our work",
   project: "The project",
   role: "What Qraft did",
+  problem: "The problem",
+  approach: "What we did",
+  facts: "Project facts",
   ctaTitle: "Got a product to ship?",
-  ctaLabel: "Talk to the team",
+  ctaLabel: "30 minutes with Nicolas",
   screenshotAlt: "Screenshot of the %s project",
 } as const;
 
