@@ -86,6 +86,22 @@ export function localeHref(locale: Locale, href: string): string {
 }
 
 /**
+ * `localeHref` over every link of a rich text. For the dictionary sentences
+ * that carry their own links (`invitation.subtitle`, `hero.clients`), so that
+ * `Rich` never has to know about locales.
+ */
+export function localeLinks<T extends { href?: string }>(
+  locale: Locale,
+  content: readonly T[]
+): T[] {
+  return content.map((segment) =>
+    segment.href
+      ? { ...segment, href: localeHref(locale, segment.href) }
+      : segment
+  );
+}
+
+/**
  * Split a public pathname into its locale and its locale-relative path.
  * `/en/cowork` → `{ locale: "en", path: "/cowork" }`
  * `/cowork`    → `{ locale: "fr", path: "/cowork" }`

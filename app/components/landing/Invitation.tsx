@@ -3,7 +3,7 @@ import Rich from "@/components/Rich";
 import Section from "@/components/Section";
 import Diptych from "@/components/Diptych";
 import Figure from "@/components/Figure";
-import { type Locale, localeHref } from "@/lib/i18n/config";
+import { type Locale, localeHref, localeLinks } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/types";
 
 import balconImg from "@/public/images/scene-balcon.jpg";
@@ -19,15 +19,10 @@ export default function Invitation({
 }) {
   const balcon = origine.photos.find((photo) => photo.key === "balcon");
 
-  /* The dictionaries store locale-relative hrefs and every other link on the
-     page is prefixed by `localeHref` at its call site. This is the one link
-     that arrives inside a `RichText`, so it is resolved here rather than
-     teaching `Rich` about locales. */
-  const subtitle = invitation.subtitle.map((segment) =>
-    segment.href
-      ? { ...segment, href: localeHref(lang, segment.href) }
-      : segment
-  );
+  /* The dictionaries store locale-relative hrefs. This link arrives inside a
+     `RichText`, so it is resolved here rather than teaching `Rich` about
+     locales. */
+  const subtitle = localeLinks(lang, invitation.subtitle);
 
   return (
     /* `sand` rather than the default canvas: with `victoires` moved up, the
