@@ -15,7 +15,10 @@ Our coding agents run on a remote machine, [orca-host](https://github.com/qraftt
 The agent came back with a "doctor", about 700 lines of Python ([PR #131](https://github.com/qrafttech/orca-host/pull/131)). It reads the kernel's pressure counters ([PSI](https://docs.kernel.org/accounting/psi.html)), the latency of each disk, the containers' cgroups, each process's I/O and the OOM kills, then gives a verdict in one sentence, followed by the detail:
 
 ```
-BAD  Slow because of the disk of /home/orca (sdb): tasks waited on disk I/O 24% of the time (last 10 seconds), and sdb takes 55.3 ms on average since boot (the boot disk, sda: 0.7 ms). The agents (orca-host) spend 24% of their time waiting on disk.
+BAD  Slow because of the disk of /home/orca (sdb): tasks waited
+     on disk I/O 24% of the time (last 10 seconds), and sdb takes
+     55.3 ms on average since boot (the boot disk, sda: 0.7 ms).
+     The agents (orca-host) spend 24% of their time waiting on disk.
 ```
 
 It found real things. The data disk answered in 55 ms per operation on average, against 0.7 ms for the boot disk: we knew that disk was slow, [we had measured it](/en/blog/one-docker-stack-per-agent-worktree) while giving each worktree its own Docker stack. At the worst moment, tasks were waiting on the disk 84 % of the time, and the agents 91 % of theirs. And the kernel had killed 62 processes for lack of memory since boot.
@@ -38,7 +41,7 @@ Beszel shows memory in GB, not as a percentage, and its total is misleading. At 
 
 To check that it sees each container, I started a dev stack of [Twenty](https://twenty.com), the open-source CRM: an all-in-one image with Postgres, Redis, ClickHouse, the server and a background job worker. On first start (creating the database, running the migrations, installing the app), it went up to 28 % of the host's CPU and 6.4 GB of RAM, and the worker alone took 3 GB and 1.3 cores. Once installed, it falls back under 1 % of the CPU and to 2.3 GB.
 
-![Beszel's charts over one hour: CPU and memory of the host and of each container, with the Twenty stack's peak around 11:45 pm](cpu-par-container.jpg "At 11:45 pm, the Twenty stack takes 25 % of the host's CPU, the agents' container 8 %")
+![Beszel's Docker charts over one hour: CPU and memory of each container, with the Twenty stack's peak around 11:45 pm](cpu-par-container.jpg "At 11:45 pm, the Twenty stack takes 25 % of the host's CPU. In memory it's the yellow curve: the colors change from one chart to the other")
 
 ## What it doesn't show
 
