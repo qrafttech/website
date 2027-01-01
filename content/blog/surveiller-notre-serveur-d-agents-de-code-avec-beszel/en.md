@@ -42,6 +42,12 @@ beszel-agent:
 
 The hub and the agent talk over a Unix socket, so the agent opens no port, and the agent reads the Docker socket to see each container. `AUTO_LOGIN` logs every visitor in: the hub can only be reached through the tailnet, so the tailnet is the gate. After the rebuild, Beszel answers at `http://<host>`.
 
+## Memory
+
+Beszel's memory chart stacks the memory used by processes, at the bottom, and Linux's cache, on top. The tooltip adds both into a "Total", and that total is misleading, because Linux gives its cache back as soon as a process asks for memory. What counts is the bottom layer, a little over 3 GB out of 23 that evening. The percentage on the home page only counts that layer.
+
+![Beszel's memory chart at 11:07 pm: cache and buffers stacked on top of the used memory, and a total that adds both](memoire-used-cache.png "The cache counts in the total, but Linux gives it back as soon as it's needed")
+
 ## Each container
 
 To check that it sees each container, I started a dev stack of [Twenty](https://twenty.com), the open-source CRM, in an all-in-one image with Postgres, Redis, ClickHouse, the server and a worker. On first start, while it created the database and ran the migrations, it took a quarter of the host's CPU and more than 6 GB of RAM. Once installed, it barely uses any CPU, and a little over 2 GB of RAM.
