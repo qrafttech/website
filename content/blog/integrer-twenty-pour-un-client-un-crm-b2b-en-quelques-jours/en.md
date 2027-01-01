@@ -1,7 +1,7 @@
 ---
 title: "Integrating Twenty for a client: a B2B CRM in a few days"
 slug: integrating-twenty-for-a-client-a-b2b-crm-in-a-few-days
-date: 2027-01-07
+date: 2027-01-04
 author: "Nicolas Rouanne"
 cover: "cover-en.jpg"
 excerpt: "A B2B client wanted to know whether Twenty could hold its sales process. We built the prototype as a Twenty app, in code, deployed on every merge: what it does, and where Twenty still makes you click."
