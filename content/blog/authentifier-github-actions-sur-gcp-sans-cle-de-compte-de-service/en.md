@@ -1,27 +1,32 @@
 ---
 title: "Authenticating GitHub Actions to GCP without a service account key"
 slug: authenticating-github-actions-to-gcp-without-a-service-account-key
-date: 2027-01-07
+date: 2027-01-18
 author: "Nicolas Rouanne"
 cover: "cover-en.jpg"
-excerpt: "Workload Identity Federation in practice: three issuers, three tokens, and the filter that decides which workflow gets which account."
+excerpt: "A client's CI deployed to Google Cloud with a key that opened the whole project and never expired. How to replace it with a one-hour token, and decide which workflow gets which account."
 ---
 
-During a security review of a client's CI, we found the most common setup for GitHub Actions on Google Cloud: the JSON key of a service account, stored as a repository secret and used by every workflow. This account was `roles/owner` on the project, and the pull request workflows used it too. Anyone who reads the key, through a step that prints it, a compromised dependency or a branch that edits a workflow, holds the whole project, with no time limit.
+During a security review of a client's CI, we found the most common setup for deploying from GitHub Actions to Google Cloud. The CI signs in with a service account, a Google account meant for a machine rather than a person. And to sign in, it uses that account's key, a JSON file stored in the repository secrets, which never expires.
 
-[Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines) removes the key. The job proves who it is with a token signed by GitHub, and Google gives it in exchange a one-hour token for one service account. A PR on the client's repo prepares the switch without flipping it yet. Here is how the exchange works, and where it needs care.
+At this client, the account was owner of the project (`roles/owner`), and every workflow used the same key, pull request workflows included. So anyone who reads the key holds the whole project, for good. All it takes is a step that prints it in the logs, a compromised dependency, or a branch that edits a workflow to send it somewhere else.
 
-## Three issuers, three tokens
+[Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines) removes the key. Instead of holding a secret, the job proves who it is, and Google lends it an account for one hour. We prepared the switch on the client's repo, without flipping it yet. Here is how it works, and where it needs care.
+
+## The job proves who it is
+
+GitHub knows which repository, branch and workflow run each job. If the workflow asks for it (`id-token: write`), GitHub writes that down in an OIDC token, a small JSON document it signs (a JWT). The token grants nothing, it's an identity card.
+
+On the Google side, you declare that you trust these identity cards, and on what conditions. That's done in a provider, inside an identity pool. The provider says, in short, "I accept tokens signed by GitHub, if they come from this repository".
 
 ![The job asks GitHub for an OIDC token, exchanges it at Google STS for a federated token, then at IAM Credentials for a one-hour access token, the only one GCP accepts](ci-gcp-en.png "From the job to GCP: only the last token carries rights")
 
-1. **GitHub** issues an OIDC token to the job, a JWT it signs, if the workflow asks for `id-token: write`. It says who the job is: `repository_id`, `repository_owner_id`, `ref`, `event_name`, and `job_workflow_ref`, the workflow file and the ref it was read from. It's an identity card, it grants nothing.
-2. **Google STS** checks the signature with GitHub's public keys, applies the provider's condition, and returns a federated token. Google now recognises the job, which still has no rights.
-3. **IAM Credentials** receives a `generateAccessToken` call for a given service account. It checks that the federated identity has `roles/iam.workloadIdentityUser` on that account, and returns an access token valid for one hour. That's the only token GCP accepts.
+1. The job asks GitHub for its OIDC token.
+2. It sends it to Google STS, the service that exchanges a token from elsewhere for a Google token. STS checks GitHub's signature and the provider's condition, and returns a federated token. Google now recognises the job, but still grants it nothing.
+3. The job hands this federated token to IAM Credentials, the service that issues tokens for service accounts, and asks for one specific account. IAM Credentials checks that this identity is allowed to use the account (the `roles/iam.workloadIdentityUser` role), and returns an access token valid for one hour.
+4. The job calls Google's APIs with that token, the only one they accept. It only has the account's roles, and on GKE, only what Kubernetes permissions leave it.
 
-Then come the usual checks: the account's IAM roles, and on GKE, Kubernetes RBAC then the admission policies.
-
-In the workflow, [`google-github-actions/auth`](https://github.com/google-github-actions/auth) does steps 2 and 3, and writes a credentials file that `gcloud`, Terraform and Docker read:
+In the workflow, all of this is one step. The [`google-github-actions/auth`](https://github.com/google-github-actions/auth) action does the exchange and leaves a credentials file that `gcloud`, Terraform and Docker can read:
 
 ```yaml
 permissions:
@@ -35,93 +40,51 @@ steps:
       service_account: ci-production@my-project.iam.gserviceaccount.com
 ```
 
-## The filter is in the provider
+The repository only keeps the provider's name, which is not a secret.
 
-Which GitHub tokens STS accepts, and what it turns them into, is decided by the pool's provider. Here is the Terraform, with the repository renamed:
+## Which workflow gets which account
 
-```hcl
-locals {
-  workflows_prefix = "my-org/my-app/.github/workflows/"
-  own_workflow     = "assertion.job_workflow_ref.startsWith('${local.workflows_prefix}')"
-  workflow_file    = "(${local.own_workflow} ? assertion.job_workflow_ref.extract('${local.workflows_prefix}{file}@') : '')"
-  main_deploy      = "assertion.ref == 'refs/heads/main' && assertion.event_name in ['push', 'workflow_dispatch'] && assertion.job_workflow_ref.endsWith('@refs/heads/main')"
-}
+Removing the key isn't enough: if any workflow can ask for the production account, a branch can still deploy to production. So the client has 4 service accounts, one per use: preview for pull request environments, staging, production, and terraform to apply the infrastructure.
 
-resource "google_iam_workload_identity_pool_provider" "repository" {
-  workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
-  workload_identity_pool_provider_id = "my-app"
-
-  attribute_condition = "assertion.repository_id == '${var.github_repository_id}' && assertion.repository_owner_id == '${var.github_repository_owner_id}' && ${local.own_workflow}"
-
-  attribute_mapping = {
-    "google.subject"           = "assertion.event_name + ':' + assertion.run_id + ':' + ${local.workflow_file}"
-    "attribute.workflow_scope" = "(${local.main_deploy} ? 'main/' : 'any/') + ${local.workflow_file}"
-  }
-
-  oidc {
-    issuer_uri = "https://token.actions.githubusercontent.com"
-  }
-}
-```
-
-The condition compares the numeric ids of the repository and the organization, not their names. A name can be taken again: if the repo is deleted and recreated under the same name, it gets new ids and inherits nothing. The third clause requires the workflow file to live in the repo itself, not to be a reusable workflow from another repository.
-
-The mapping computes one attribute, `workflow_scope`: the file name of the workflow, prefixed with `main/` or `any/`. `main/` takes three conditions: the ref is `main`, the run comes from a push or a manual dispatch, and the workflow file itself was read from `main`. Everything else is `any/`.
-
-Each service account then trusts a list of scopes:
+To tell workflows apart, the provider reads the GitHub token and derives a label from it, `workflow_scope`. It's the workflow's file name, prefixed with `main/` if the run is on the `main` branch, started by a push or by hand, with the file as it is on `main`. Everything else is prefixed with `any/`. Each account then lists the labels it accepts. Simplified:
 
 ```hcl
 federated_scopes = {
-  preview    = flatten([for file in local.preview_workflows : ["any/${file}", "main/${file}"]])
-  staging    = flatten([for file in local.deploy_workflows : ["any/${file}", "main/${file}"]])
-  production = [for file in local.deploy_workflows : "main/${file}"]
+  preview    = ["any/preview.yml", "main/preview.yml"]
+  staging    = ["any/deploy.yml", "main/deploy.yml"]
+  production = ["main/deploy.yml"]
   terraform  = ["main/terraform.yml"]
-}
-
-resource "google_service_account_iam_member" "federation" {
-  for_each = local.federation_bindings
-
-  service_account_id = local.ci_service_accounts[each.value.account].name
-  role               = "roles/iam.workloadIdentityUser"
-  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.workflow_scope/${each.value.scope}"
 }
 ```
 
-One account per use: preview for pull request environments, staging, production for deploys from `main` only, terraform for applies. A workflow that isn't on any list gets nothing, even with `id-token: write`.
+A workflow that isn't on these lists gets nothing, even if it asks for a token.
 
-## What the filter doesn't see
+The provider's condition also checks that the token comes from the right repository. It compares the numeric ids of the repository and the organization, not their names: a name can be taken again, whereas a repo deleted and recreated under the same name gets a new id, and inherits nothing.
 
-The filter checks a workflow's name and ref, not its content. `any/deploy.yml` means a file called `deploy.yml`, on any branch, and a branch can edit that file. So anyone who can push a branch can run any code with the preview and staging accounts. That's only acceptable if these accounts reach nothing that matters: here, the namespaces of the PR environments and of staging, held by Kubernetes RBAC and admission policies.
+## What the filter doesn't protect
 
-`main/` is protected by something else, the rules of the `main` branch. Required reviews and no direct pushes are what make `main/deploy.yml` a file someone has read. Without them, `main/` protects no more than `any/`.
+The label says what the workflow is called and where it was read from, not what it contains. `any/deploy.yml` means a file named `deploy.yml`, on any branch, and a branch can edit that file. So anyone who can push a branch can run their own code with the preview and staging accounts. That's acceptable because these accounts reach nothing that matters: here, the Kubernetes namespaces of the pull request environments and of staging.
+
+`main/` holds thanks to the rules of the `main` branch, required reviews and no direct pushes. They are what guarantee someone has read `main/deploy.yml`. Without them, `main/` protects no more than `any/`.
 
 ## Pods do the same exchange
 
-In GKE, [Workload Identity](https://cloud.google.com/kubernetes-engine/docs/concepts/workload-identity) runs the same exchange for pods. A pod whose Kubernetes service account carries the `iam.gke.io/gcp-service-account` annotation asks the node's metadata server for a token. The server gets a JWT for the Kubernetes account from the API server, exchanges it at STS, then at IAM Credentials for the Google account.
+Applications running in GKE, Google's Kubernetes, have the same need: calling Google APIs without a key. In Kubernetes, each pod runs as a Kubernetes service account (KSA). [Workload Identity](https://cloud.google.com/kubernetes-engine/docs/concepts/workload-identity) lets it use a Google service account (GSA), the one named by an annotation on the KSA. The exchange is done by the metadata server, a service on every node that pods call to get their credentials.
 
 ![The pod asks the metadata server, which gets a JWT for the Kubernetes account from the API server, exchanges it at Google STS, then at IAM Credentials for a one-hour Google account token](pod-gcp-en.png "From a pod to GCP: the same chain, run by the metadata server")
 
-The pod never sees a key either. The federated identity is `<project>.svc.id.goog[namespace/ksa]`, and that's where one of the traps below comes from.
+It's the same chain, with a token signed by the cluster instead of GitHub. The pod never sees a key, and Google knows it as `<project>.svc.id.goog[namespace/ksa]`.
 
 ## Classic traps
 
-Once the key is gone, a few things often still leave a door open:
+Once the key is gone, a few doors often stay open:
 
-- **Mutable image tags.** If a non-production account can write to the registry production pulls from, a branch can push an image under a production tag, and production runs it the next time it pulls that tag. Deploy by digest, or keep production images in a repository only the production account writes to.
-- **A GKE role at project level.** `roles/container.developer` granted on the project covers every cluster and every namespace. Give the CI a narrow IAM role to reach the cluster, and its real rights through RBAC, namespace by namespace.
-- **One identity pool for every cluster.** All the clusters of a project share the `<project>.svc.id.goog` pool: the same namespace and the same Kubernetes account in two clusters are one identity. A binding meant for staging also works from production. Bind on the cluster's `principalSet` rather than on `[namespace/ksa]`, or split the projects.
-- **A workflow added later.** It copies an older one, keeps `credentials_json` and the key secret, and the key lives on. Once the switch is done, delete the key in Google, not just the GitHub secret.
+- **Images.** If the staging account can write to the registry production pulls its images from, a branch can push an image there under the tag production uses. Deploy by digest, the image's fingerprint, which can't be rewritten.
+- **Two clusters, one identity.** All the clusters of a project share the same pool: a KSA with the same name, in the same namespace, is the same identity for Google in staging and in production. A permission meant for staging also works from production. Bind the permission to the cluster, or split the projects.
+- **The old key.** A workflow added later, copied from an older one, keeps the key and keeps it alive. Once the switch is done, delete the key in Google, not just the GitHub secret.
 
-## Switching without flipping
+## Switching without breaking anything
 
-All workflows go through one composite action, and the mode depends on a repository variable. As long as `GCP_WORKLOAD_IDENTITY_PROVIDER` is empty, the action uses the old key; once it's set, federation:
+All the client's workflows go through one composite action. As long as the repository variable `GCP_WORKLOAD_IDENTITY_PROVIDER` is empty, it uses the old key; once it's set, it goes through federation. Clearing the variable is the rollback.
 
-```yaml
-- uses: google-github-actions/auth@v3
-  with:
-    workload_identity_provider: ${{ inputs.workload_identity_provider }}
-    service_account: ${{ inputs.workload_identity_provider && inputs.service_account || '' }}
-    credentials_json: ${{ !inputs.workload_identity_provider && inputs.gcp_credentials || '' }}
-```
-
-Deleting the variable is the rollback. The Terraform for the identities is applied by hand, by a project owner: the CI doesn't create the accounts it then uses. At the client, the variable isn't set yet. Once it is and the deploys have run on federation, the last step is to delete the key.
+The accounts and their permissions are created by a Terraform applied by hand, by a project owner: the CI doesn't create the accounts it uses. At the client, the variable isn't set yet. Once it is and the deploys have run without the key, the last step is to delete the key.
