@@ -1,7 +1,7 @@
 ---
 title: "Building an internal coding agent, open to non-developers"
 slug: building-an-internal-coding-agent-open-to-non-developers
-date: 2027-01-07
+date: 2027-01-11
 author: "Nicolas Rouanne"
 cover: "cover-en.jpg"
 excerpt: "CSMs, sales and support ask the tech team questions that only the code can answer. How to give them an agent that has the code, in Slack or in a web chat, without handing it the keys to production."
