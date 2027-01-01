@@ -1,7 +1,7 @@
 ---
 title: "Authenticating GitHub Actions to GCP without a service account key"
 slug: authenticating-github-actions-to-gcp-without-a-service-account-key
-date: 2027-01-18
+date: 2027-01-14
 author: "Nicolas Rouanne"
 cover: "cover-en.jpg"
 excerpt: "A client's CI deployed to Google Cloud with a key that opened the whole project and never expired. How to replace it with a one-hour token, and decide which workflow gets which account."

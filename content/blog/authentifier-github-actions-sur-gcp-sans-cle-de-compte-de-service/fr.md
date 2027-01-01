@@ -1,7 +1,7 @@
 ---
 title: "Authentifier GitHub Actions sur GCP sans clé de compte de service"
 slug: authentifier-github-actions-sur-gcp-sans-cle-de-compte-de-service
-date: 2027-01-18
+date: 2027-01-14
 author: "Nicolas Rouanne"
 cover: "cover-fr.jpg"
 excerpt: "La CI d'un client déployait sur Google Cloud avec une clé qui donnait accès à tout le projet, sans date d'expiration. Comment la remplacer par un jeton d'une heure, et choisir quel workflow a droit à quel compte."
