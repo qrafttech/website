@@ -1,7 +1,7 @@
 ---
 title: "Construire un agent interne qui code, ouvert aux non-devs"
 slug: construire-un-agent-interne-qui-code-ouvert-aux-non-devs
-date: 2027-01-11
+date: 2027-01-07
 author: "Nicolas Rouanne"
 cover: "cover-fr.jpg"
 excerpt: "Les CSM, les sales et le support posent à l'équipe tech des questions auxquelles seul le code sait répondre. Comment leur donner un agent qui a le code, dans Slack ou dans un chat web, sans lui confier les clés de la prod."
