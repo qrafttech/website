@@ -1,7 +1,7 @@
 ---
 title: "Monitoring our coding agent server with Beszel"
 slug: monitoring-our-coding-agent-server-with-beszel
-date: 2027-01-14
+date: 2027-01-11
 author: "Nicolas Rouanne"
 cover: "cover.jpg"
 social: "social.jpg"

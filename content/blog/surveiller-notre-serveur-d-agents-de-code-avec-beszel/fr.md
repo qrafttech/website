@@ -1,7 +1,7 @@
 ---
 title: "Surveiller notre serveur d'agents de code avec Beszel"
 slug: surveiller-notre-serveur-d-agents-de-code-avec-beszel
-date: 2027-01-14
+date: 2027-01-11
 author: "Nicolas Rouanne"
 cover: "cover.jpg"
 social: "social.jpg"
